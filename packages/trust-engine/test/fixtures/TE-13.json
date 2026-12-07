@@ -1,0 +1,564 @@
+{
+ "id": "TE-13",
+ "title": "demo: brand-new B, one escrow job (0.5) from new A, validated at 92, feedback 90 (and without the validation)",
+ "specHash": "0x432c6a31c84554f5cd84764beb3f971b25246697eb40086e92bc1be1bcf3e4cf",
+ "config": {
+  "neutralFunders": [
+   "0x33d1000000000000000000000000000000000acc"
+  ],
+  "sharedHostSuffixes": [
+   "vercel.app",
+   "railway.app"
+  ],
+  "chainpeValidators": [
+   "0x00000000000000000000000000000000000c0de1"
+  ]
+ },
+ "subjects": [
+  "2"
+ ],
+ "variants": {
+  "validated": {
+   "evalTime": 1796083200,
+   "world": {
+    "agents": [
+     {
+      "agentId": "1",
+      "owner": "0xa000000000000000000000000000000000000001",
+      "wallet": "0xb000000000000000000000000000000000000001",
+      "registeredAt": 1796083200,
+      "registeredBlock": 98041600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     },
+     {
+      "agentId": "2",
+      "owner": "0xa000000000000000000000000000000000000002",
+      "wallet": "0xb000000000000000000000000000000000000002",
+      "registeredAt": 1796083200,
+      "registeredBlock": 98041600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     }
+    ],
+    "requests": [
+     {
+      "requestId": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+      "paymentId": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+      "block": 98040700,
+      "logIndex": 2,
+      "provider": "2",
+      "consumer": "1",
+      "payer": "0xb000000000000000000000000000000000000001",
+      "mode": "escrow",
+      "outcome": "validated",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 3,
+      "paidAt": 1796080800,
+      "terminalAt": 1796081400,
+      "confirmedAt": 1796081100,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     }
+    ],
+    "feedback": [
+     {
+      "agentId": "2",
+      "client": "0xb000000000000000000000000000000000000001",
+      "clientAgentId": "1",
+      "feedbackIndex": 1,
+      "value": 90,
+      "requestId": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+      "block": 98041300,
+      "logIndex": 4,
+      "time": 1796082600,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 3
+     }
+    ],
+    "validations": [
+     {
+      "requestHash": "0x3cdd143e062edb90babeb2f07453843836876ce5ca86e159dae2568d844e6d10",
+      "agentId": "2",
+      "validator": "0x00000000000000000000000000000000000c0de1",
+      "response": 92,
+      "time": 1796081340,
+      "block": 98040670,
+      "logIndex": 3
+     }
+    ],
+    "paymentFailures": [],
+    "transfers": [],
+    "raters": {},
+    "overrides": {}
+   },
+   "expected": {
+    "2": {
+     "agentId": "2",
+     "modelVersion": 1,
+     "evalTime": 1796083200,
+     "score": 50,
+     "confidence": 10,
+     "raw": 49.716514,
+     "components": {
+      "S": 0.606366,
+      "F": 0.53333,
+      "P": 0.630642,
+      "H": 0.054425,
+      "D": 0.333333,
+      "V": 0.709965,
+      "X": 0.636352
+     },
+     "riskFlags": [
+      {
+       "code": "NEW_AGENT",
+       "bit": 6,
+       "severity": "info",
+       "related": [],
+       "evidence": {
+        "rule": "NEW_AGENT",
+        "ageDays": 0
+       }
+      }
+     ],
+     "riskFlagsMask": 64,
+     "explanations": {
+      "S": {
+       "value": 0.606366,
+       "weight": 0.25,
+       "n": 1,
+       "effectiveWeight": 0.81065,
+       "top": [
+        {
+         "kind": "service_request",
+         "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+         "weight": 0.81065,
+         "x": 1,
+         "contribution": 2.65916
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 1
+       }
+      },
+      "F": {
+       "value": 0.53333,
+       "weight": 0.2,
+       "n": 1,
+       "effectiveWeight": 0.272701,
+       "top": [
+        {
+         "kind": "feedback",
+         "id": "0xb0d9cbfe2cd7ba1aefcd8388007079cbbebce688655f022db65b0d56d66187c6",
+         "weight": 0.272701,
+         "x": 0.9,
+         "contribution": 0.666607
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 0.9
+       }
+      },
+      "P": {
+       "value": 0.630642,
+       "weight": 0.15,
+       "n": 1,
+       "effectiveWeight": 0.707401,
+       "top": [
+        {
+         "kind": "payment",
+         "id": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+         "weight": 0.707401,
+         "x": 1,
+         "contribution": 1.959631
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 1
+       }
+      },
+      "H": {
+       "value": 0.054425,
+       "weight": 0.15,
+       "n": 1,
+       "effectiveWeight": 0.707401,
+       "top": [],
+       "detail": {
+        "ageDays": 0,
+        "age": 0,
+        "activity": 0.136062,
+        "domainVerified": 0
+       }
+      },
+      "D": {
+       "value": 0.333333,
+       "weight": 0.1,
+       "n": 1,
+       "effectiveWeight": 0.925675,
+       "top": [],
+       "detail": {
+        "nEff": 1,
+        "clusters": 1,
+        "jobs": 1,
+        "raw": 0
+       }
+      },
+      "V": {
+       "value": 0.709965,
+       "weight": 0.1,
+       "n": 1,
+       "effectiveWeight": 0.999668,
+       "top": [
+        {
+         "kind": "validation",
+         "id": "0x3cdd143e062edb90babeb2f07453843836876ce5ca86e159dae2568d844e6d10",
+         "weight": 0.999668,
+         "x": 0.92,
+         "contribution": 2.099652
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 0.92
+       }
+      },
+      "X": {
+       "value": 0.636352,
+       "weight": 0.05,
+       "n": 1,
+       "effectiveWeight": 0.74991,
+       "top": [
+        {
+         "kind": "service_request",
+         "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+         "weight": 0.74991,
+         "x": 1,
+         "contribution": 0.681759
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 1
+       }
+      }
+     },
+     "confidenceDetail": {
+      "nReq": 0.707401,
+      "nFb": 0.272701,
+      "nVal": 0.999668,
+      "base": 0.205806,
+      "ageFactor": 0.5,
+      "flagFactor": 1
+     },
+     "evidence": [
+      {
+       "kind": "service_request",
+       "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+       "weight1e6": 810650,
+       "contribution1e6": 3340919
+      },
+      {
+       "kind": "feedback",
+       "id": "0xb0d9cbfe2cd7ba1aefcd8388007079cbbebce688655f022db65b0d56d66187c6",
+       "weight1e6": 272701,
+       "contribution1e6": 666607
+      },
+      {
+       "kind": "validation",
+       "id": "0x3cdd143e062edb90babeb2f07453843836876ce5ca86e159dae2568d844e6d10",
+       "weight1e6": 999668,
+       "contribution1e6": 2099652
+      },
+      {
+       "kind": "payment",
+       "id": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+       "weight1e6": 707401,
+       "contribution1e6": 1959631
+      },
+      {
+       "kind": "risk_flag",
+       "id": "0x48db30e293f6bc154e83abda972cf3ffbb9e4571d3c106ea953b57777682c0bd",
+       "weight1e6": 1000000,
+       "contribution1e6": 0
+      }
+     ]
+    }
+   },
+   "outputHash": "0x841a16c78ffb87edac6edfac527a13cd42c5161388162ff129434bef6fca2b64"
+  },
+  "plain": {
+   "evalTime": 1796083200,
+   "world": {
+    "agents": [
+     {
+      "agentId": "1",
+      "owner": "0xa000000000000000000000000000000000000001",
+      "wallet": "0xb000000000000000000000000000000000000001",
+      "registeredAt": 1796083200,
+      "registeredBlock": 98041600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     },
+     {
+      "agentId": "2",
+      "owner": "0xa000000000000000000000000000000000000002",
+      "wallet": "0xb000000000000000000000000000000000000002",
+      "registeredAt": 1796083200,
+      "registeredBlock": 98041600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     }
+    ],
+    "requests": [
+     {
+      "requestId": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+      "paymentId": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+      "block": 98040700,
+      "logIndex": 2,
+      "provider": "2",
+      "consumer": "1",
+      "payer": "0xb000000000000000000000000000000000000001",
+      "mode": "escrow",
+      "outcome": "confirmed",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 2,
+      "paidAt": 1796080800,
+      "terminalAt": 1796081400,
+      "confirmedAt": 1796081100,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     }
+    ],
+    "feedback": [
+     {
+      "agentId": "2",
+      "client": "0xb000000000000000000000000000000000000001",
+      "clientAgentId": "1",
+      "feedbackIndex": 1,
+      "value": 90,
+      "requestId": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+      "block": 98041300,
+      "logIndex": 3,
+      "time": 1796082600,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 2
+     }
+    ],
+    "validations": [],
+    "paymentFailures": [],
+    "transfers": [],
+    "raters": {},
+    "overrides": {}
+   },
+   "expected": {
+    "2": {
+     "agentId": "2",
+     "modelVersion": 1,
+     "evalTime": 1796083200,
+     "score": 47,
+     "confidence": 5,
+     "raw": 47.247567,
+     "components": {
+      "S": 0.595404,
+      "F": 0.528569,
+      "P": 0.630642,
+      "H": 0.054425,
+      "D": 0.333333,
+      "V": 0.5,
+      "X": 0.636352
+     },
+     "riskFlags": [
+      {
+       "code": "NEW_AGENT",
+       "bit": 6,
+       "severity": "info",
+       "related": [],
+       "evidence": {
+        "rule": "NEW_AGENT",
+        "ageDays": 0
+       }
+      }
+     ],
+     "riskFlagsMask": 64,
+     "explanations": {
+      "S": {
+       "value": 0.595404,
+       "weight": 0.25,
+       "n": 1,
+       "effectiveWeight": 0.707401,
+       "top": [
+        {
+         "kind": "service_request",
+         "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+         "weight": 0.707401,
+         "x": 1,
+         "contribution": 2.385097
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 1
+       }
+      },
+      "F": {
+       "value": 0.528569,
+       "weight": 0.2,
+       "n": 1,
+       "effectiveWeight": 0.230746,
+       "top": [
+        {
+         "kind": "feedback",
+         "id": "0xb0d9cbfe2cd7ba1aefcd8388007079cbbebce688655f022db65b0d56d66187c6",
+         "weight": 0.230746,
+         "x": 0.9,
+         "contribution": 0.571376
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 0.9
+       }
+      },
+      "P": {
+       "value": 0.630642,
+       "weight": 0.15,
+       "n": 1,
+       "effectiveWeight": 0.707401,
+       "top": [
+        {
+         "kind": "payment",
+         "id": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+         "weight": 0.707401,
+         "x": 1,
+         "contribution": 1.959631
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 1
+       }
+      },
+      "H": {
+       "value": 0.054425,
+       "weight": 0.15,
+       "n": 1,
+       "effectiveWeight": 0.707401,
+       "top": [],
+       "detail": {
+        "ageDays": 0,
+        "age": 0,
+        "activity": 0.136062,
+        "domainVerified": 0
+       }
+      },
+      "D": {
+       "value": 0.333333,
+       "weight": 0.1,
+       "n": 1,
+       "effectiveWeight": 0.925675,
+       "top": [],
+       "detail": {
+        "nEff": 1,
+        "clusters": 1,
+        "jobs": 1,
+        "raw": 0
+       }
+      },
+      "V": {
+       "value": 0.5,
+       "weight": 0.1,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "X": {
+       "value": 0.636352,
+       "weight": 0.05,
+       "n": 1,
+       "effectiveWeight": 0.74991,
+       "top": [
+        {
+         "kind": "service_request",
+         "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+         "weight": 0.74991,
+         "x": 1,
+         "contribution": 0.681759
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 1
+       }
+      }
+     },
+     "confidenceDetail": {
+      "nReq": 0.707401,
+      "nFb": 0.230746,
+      "nVal": 0,
+      "base": 0.097735,
+      "ageFactor": 0.5,
+      "flagFactor": 1
+     },
+     "evidence": [
+      {
+       "kind": "service_request",
+       "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+       "weight1e6": 707401,
+       "contribution1e6": 3066856
+      },
+      {
+       "kind": "feedback",
+       "id": "0xb0d9cbfe2cd7ba1aefcd8388007079cbbebce688655f022db65b0d56d66187c6",
+       "weight1e6": 230746,
+       "contribution1e6": 571376
+      },
+      {
+       "kind": "payment",
+       "id": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+       "weight1e6": 707401,
+       "contribution1e6": 1959631
+      },
+      {
+       "kind": "risk_flag",
+       "id": "0x48db30e293f6bc154e83abda972cf3ffbb9e4571d3c106ea953b57777682c0bd",
+       "weight1e6": 1000000,
+       "contribution1e6": 0
+      }
+     ]
+    }
+   },
+   "outputHash": "0xc8794d45c04751d9363639c29e8a70ea4678b3627d07b67cb11483c6827c13ff"
+  }
+ }
+}
