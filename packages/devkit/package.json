@@ -1,0 +1,18 @@
+{
+  "name": "@chainpe-aevum/devkit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Local dev chain (anvil shanghai + MockFiatToken + ERC-8004 + ChainPe) and test Postgres helpers. Dev/test only, never shipped.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@chainpe-aevum/shared": "0.0.0",
+    "@chainpe-aevum/db": "0.0.0",
+    "viem": "2.57.12",
+    "pg": "8.23.1",
+    "@chainpe-aevum/trust-engine": "0.0.0"
+  }
+}
