@@ -1,0 +1,22 @@
+{
+  "name": "@chainpe-aevum/market-agents",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "The team-run market services behind the ChainPe provider proxy, incl. the labelled demo attacker",
+  "scripts": {
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "@chainpe-aevum/sdk": "0.0.0",
+    "@types/express": "5.0.6"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
