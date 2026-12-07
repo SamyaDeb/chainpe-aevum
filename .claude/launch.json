@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard-mock",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:mock", "-w", "@chainpe-aevum/dashboard"],
+      "port": 5173
+    },
+    {
+      "name": "dashboard-local",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "-w", "@chainpe-aevum/dashboard", "--", "--port", "5180"],
+      "port": 5180
+    }
+  ]
+}

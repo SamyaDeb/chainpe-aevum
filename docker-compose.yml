@@ -1,0 +1,39 @@
+# Local development stack. Testnet/local only; no secrets in this file.
+#   docker compose up -d                  -> postgres
+#   docker compose --profile local up -d  -> postgres + anvil (shanghai, chain 31337)
+# Images are pinned by tag and digest.
+name: chainpe-aevum
+
+services:
+  postgres:
+    image: postgres:16.15-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
+    environment:
+      # Local-only development credentials, matching DATABASE_URL in .env.example.
+      POSTGRES_USER: ${POSTGRES_USER:-chainpe}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chainpe}
+      POSTGRES_DB: ${POSTGRES_DB:-chainpe_aevum}
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  anvil:
+    profiles: ['local']
+    image: ghcr.io/foundry-rs/foundry:v1.5.1@sha256:3a70bfa9bd2c732a767bb60d12c8770b40e8f9b6cca28efc4b12b1be81c7f28e
+    # Aevum has no Cancun opcodes: the local chain must reject TSTORE/TLOAD/MCOPY too.
+    command: ['anvil --host 0.0.0.0 --hardfork shanghai --chain-id 31337']
+    ports:
+      - '127.0.0.1:8545:8545'
+    healthcheck:
+      test: ['CMD', 'cast', 'chain-id', '--rpc-url', 'http://127.0.0.1:8545']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
