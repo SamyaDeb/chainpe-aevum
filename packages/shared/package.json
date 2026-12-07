@@ -1,0 +1,19 @@
+{
+  "name": "@chainpe-aevum/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Network config, ABIs, types, money, intent hashing, JSON schemas",
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "viem": "2.57.12"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./schemas/*": "./schemas/*",
+    "./node": "./src/node/index.ts"
+  }
+}

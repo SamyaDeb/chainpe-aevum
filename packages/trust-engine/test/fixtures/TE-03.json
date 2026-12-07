@@ -1,0 +1,880 @@
+{
+ "id": "TE-03",
+ "title": "TE-02 but all 10 jobs from one client",
+ "specHash": "0x432c6a31c84554f5cd84764beb3f971b25246697eb40086e92bc1be1bcf3e4cf",
+ "config": {
+  "neutralFunders": [
+   "0x33d1000000000000000000000000000000000acc"
+  ],
+  "sharedHostSuffixes": [
+   "vercel.app",
+   "railway.app"
+  ],
+  "chainpeValidators": [
+   "0x00000000000000000000000000000000000c0de1"
+  ]
+ },
+ "subjects": [
+  "1"
+ ],
+ "variants": {
+  "main": {
+   "evalTime": 1796083200,
+   "world": {
+    "agents": [
+     {
+      "agentId": "1",
+      "owner": "0xa000000000000000000000000000000000000001",
+      "wallet": "0xb000000000000000000000000000000000000001",
+      "registeredAt": 1793491200,
+      "registeredBlock": 96745600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     },
+     {
+      "agentId": "2",
+      "owner": "0xa000000000000000000000000000000000000002",
+      "wallet": "0xb000000000000000000000000000000000000002",
+      "registeredAt": 1795996800,
+      "registeredBlock": 97998400,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     }
+    ],
+    "requests": [
+     {
+      "requestId": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+      "paymentId": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+      "block": 97609600,
+      "logIndex": 11,
+      "provider": "1",
+      "consumer": "2",
+      "payer": "0xb000000000000000000000000000000000000002",
+      "mode": "escrow",
+      "outcome": "confirmed",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 2,
+      "paidAt": 1795218600,
+      "terminalAt": 1795219200,
+      "confirmedAt": 1795218900,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     },
+     {
+      "requestId": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+      "paymentId": "0x759d87e3bcc57292635ae57d514719f58456ea28ac8d9dfb4e69a405a5c01414",
+      "block": 97652800,
+      "logIndex": 13,
+      "provider": "1",
+      "consumer": "2",
+      "payer": "0xb000000000000000000000000000000000000002",
+      "mode": "escrow",
+      "outcome": "confirmed",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 2,
+      "paidAt": 1795305000,
+      "terminalAt": 1795305600,
+      "confirmedAt": 1795305300,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     },
+     {
+      "requestId": "0x60afb8d6e04b7f90556c4969210ef9f814bdcd1ad838464d09997e363cb7f213",
+      "paymentId": "0x64d7cd96676e6fbed965aea8d9636c2d2d9e8077715850784855cb4da42df8b8",
+      "block": 97696000,
+      "logIndex": 15,
+      "provider": "1",
+      "consumer": "2",
+      "payer": "0xb000000000000000000000000000000000000002",
+      "mode": "escrow",
+      "outcome": "confirmed",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 2,
+      "paidAt": 1795391400,
+      "terminalAt": 1795392000,
+      "confirmedAt": 1795391700,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     },
+     {
+      "requestId": "0x1adb7bc0a66d78024d45f816d4fd1b55f279d4b7de418e8cd85206d517dd32b2",
+      "paymentId": "0x28ab85203f770309015d67de58caac39db7e68f02f2c6642dfdc1000eee93f40",
+      "block": 97739200,
+      "logIndex": 17,
+      "provider": "1",
+      "consumer": "2",
+      "payer": "0xb000000000000000000000000000000000000002",
+      "mode": "escrow",
+      "outcome": "confirmed",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 2,
+      "paidAt": 1795477800,
+      "terminalAt": 1795478400,
+      "confirmedAt": 1795478100,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     },
+     {
+      "requestId": "0xc0374dd1d09e875a577f87e74d9a7638b02eb791eabfdc4e3faa8bee15e8bef0",
+      "paymentId": "0xb2a9dd4014184b42ed06c36a440feeb047b5d08a335b2cc7e076d3645ea13b4d",
+      "block": 97782400,
+      "logIndex": 19,
+      "provider": "1",
+      "consumer": "2",
+      "payer": "0xb000000000000000000000000000000000000002",
+      "mode": "escrow",
+      "outcome": "confirmed",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 2,
+      "paidAt": 1795564200,
+      "terminalAt": 1795564800,
+      "confirmedAt": 1795564500,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     },
+     {
+      "requestId": "0x7f26a081f1d229f901ee4a3e900d5de3fd07c43f5b9ec45ca402a841b555d2c9",
+      "paymentId": "0x8136b6abd07af22dae4705568200283989daa62adbd82d3b12b70ab52748aef1",
+      "block": 97825600,
+      "logIndex": 21,
+      "provider": "1",
+      "consumer": "2",
+      "payer": "0xb000000000000000000000000000000000000002",
+      "mode": "escrow",
+      "outcome": "confirmed",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 2,
+      "paidAt": 1795650600,
+      "terminalAt": 1795651200,
+      "confirmedAt": 1795650900,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     },
+     {
+      "requestId": "0xa445dccd49b4af65d10b28f59462a5b051f841c1d0a59b432b0c6bee8c9f01ee",
+      "paymentId": "0x157bbe185b40baa4df940107de6499fe5c2ac6ef1a351e1cdae09e5e984960f1",
+      "block": 97868800,
+      "logIndex": 23,
+      "provider": "1",
+      "consumer": "2",
+      "payer": "0xb000000000000000000000000000000000000002",
+      "mode": "escrow",
+      "outcome": "confirmed",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 2,
+      "paidAt": 1795737000,
+      "terminalAt": 1795737600,
+      "confirmedAt": 1795737300,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     },
+     {
+      "requestId": "0xf8d92a7004fa43954b8013430dca6053fa79275e14130b42f37f38e041fa1264",
+      "paymentId": "0x3fb83ef429d584d8ead3d32858b5663d127568aba41d2898f388af6f5b385bbd",
+      "block": 97912000,
+      "logIndex": 25,
+      "provider": "1",
+      "consumer": "2",
+      "payer": "0xb000000000000000000000000000000000000002",
+      "mode": "escrow",
+      "outcome": "confirmed",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 2,
+      "paidAt": 1795823400,
+      "terminalAt": 1795824000,
+      "confirmedAt": 1795823700,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     },
+     {
+      "requestId": "0x1a01d66c9a8e3310576f891f866fba5e98442f2180ca3ffff27f00a954aea614",
+      "paymentId": "0x836f8c5ebfc2d987c700c74d68e1b9d6674fb3ae17a0ad84ef17bfe583484a71",
+      "block": 97955200,
+      "logIndex": 27,
+      "provider": "1",
+      "consumer": "2",
+      "payer": "0xb000000000000000000000000000000000000002",
+      "mode": "escrow",
+      "outcome": "confirmed",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 2,
+      "paidAt": 1795909800,
+      "terminalAt": 1795910400,
+      "confirmedAt": 1795910100,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     },
+     {
+      "requestId": "0x9e4f425129ba715e4773874bed121d8d42a8a6640966d6d0ddca16da7d709317",
+      "paymentId": "0x9fdbf80b91e7aa1e4cd8db08d8251b9c99068bb321b037cae7208531baf42304",
+      "block": 97998400,
+      "logIndex": 29,
+      "provider": "1",
+      "consumer": "2",
+      "payer": "0xb000000000000000000000000000000000000002",
+      "mode": "escrow",
+      "outcome": "confirmed",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 2,
+      "paidAt": 1795996200,
+      "terminalAt": 1795996800,
+      "confirmedAt": 1795996500,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     }
+    ],
+    "feedback": [
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 1,
+      "value": 85,
+      "requestId": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+      "block": 97611400,
+      "logIndex": 12,
+      "time": 1795222800,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 2
+     },
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 2,
+      "value": 95,
+      "requestId": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+      "block": 97654600,
+      "logIndex": 14,
+      "time": 1795309200,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 2
+     },
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 3,
+      "value": 90,
+      "requestId": "0x60afb8d6e04b7f90556c4969210ef9f814bdcd1ad838464d09997e363cb7f213",
+      "block": 97697800,
+      "logIndex": 16,
+      "time": 1795395600,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 2
+     },
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 4,
+      "value": 90,
+      "requestId": "0x1adb7bc0a66d78024d45f816d4fd1b55f279d4b7de418e8cd85206d517dd32b2",
+      "block": 97741000,
+      "logIndex": 18,
+      "time": 1795482000,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 2
+     },
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 5,
+      "value": 88,
+      "requestId": "0xc0374dd1d09e875a577f87e74d9a7638b02eb791eabfdc4e3faa8bee15e8bef0",
+      "block": 97784200,
+      "logIndex": 20,
+      "time": 1795568400,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 2
+     },
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 6,
+      "value": 92,
+      "requestId": "0x7f26a081f1d229f901ee4a3e900d5de3fd07c43f5b9ec45ca402a841b555d2c9",
+      "block": 97827400,
+      "logIndex": 22,
+      "time": 1795654800,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 2
+     },
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 7,
+      "value": 90,
+      "requestId": "0xa445dccd49b4af65d10b28f59462a5b051f841c1d0a59b432b0c6bee8c9f01ee",
+      "block": 97870600,
+      "logIndex": 24,
+      "time": 1795741200,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 2
+     },
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 8,
+      "value": 90,
+      "requestId": "0xf8d92a7004fa43954b8013430dca6053fa79275e14130b42f37f38e041fa1264",
+      "block": 97913800,
+      "logIndex": 26,
+      "time": 1795827600,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 2
+     },
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 9,
+      "value": 86,
+      "requestId": "0x1a01d66c9a8e3310576f891f866fba5e98442f2180ca3ffff27f00a954aea614",
+      "block": 97957000,
+      "logIndex": 28,
+      "time": 1795914000,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 2
+     },
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 10,
+      "value": 94,
+      "requestId": "0x9e4f425129ba715e4773874bed121d8d42a8a6640966d6d0ddca16da7d709317",
+      "block": 98000200,
+      "logIndex": 30,
+      "time": 1796000400,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 2
+     }
+    ],
+    "validations": [],
+    "paymentFailures": [],
+    "transfers": [],
+    "raters": {},
+    "overrides": {}
+   },
+   "expected": {
+    "1": {
+     "agentId": "1",
+     "modelVersion": 1,
+     "evalTime": 1796083200,
+     "score": 62,
+     "confidence": 30,
+     "raw": 61.575936,
+     "components": {
+      "S": 0.71256,
+      "F": 0.621117,
+      "P": 0.762947,
+      "H": 0.515261,
+      "D": 0.333333,
+      "V": 0.5,
+      "X": 0.766628
+     },
+     "riskFlags": [
+      {
+       "code": "LOW_DIVERSITY",
+       "bit": 7,
+       "severity": "info",
+       "related": [],
+       "evidence": {
+        "rule": "LOW_DIVERSITY",
+        "nEff": 1,
+        "jobs": 10
+       }
+      }
+     ],
+     "riskFlagsMask": 128,
+     "explanations": {
+      "S": {
+       "value": 0.71256,
+       "weight": 0.25,
+       "n": 10,
+       "effectiveWeight": 2.218472,
+       "top": [
+        {
+         "kind": "service_request",
+         "id": "0x9e4f425129ba715e4773874bed121d8d42a8a6640966d6d0ddca16da7d709317",
+         "weight": 0.237537,
+         "x": 1,
+         "contribution": 0.568982
+        },
+        {
+         "kind": "service_request",
+         "id": "0x1a01d66c9a8e3310576f891f866fba5e98442f2180ca3ffff27f00a954aea614",
+         "weight": 0.233907,
+         "x": 1,
+         "contribution": 0.560285
+        },
+        {
+         "kind": "service_request",
+         "id": "0xf8d92a7004fa43954b8013430dca6053fa79275e14130b42f37f38e041fa1264",
+         "weight": 0.230331,
+         "x": 1,
+         "contribution": 0.551721
+        },
+        {
+         "kind": "service_request",
+         "id": "0xa445dccd49b4af65d10b28f59462a5b051f841c1d0a59b432b0c6bee8c9f01ee",
+         "weight": 0.226811,
+         "x": 1,
+         "contribution": 0.543288
+        },
+        {
+         "kind": "service_request",
+         "id": "0x7f26a081f1d229f901ee4a3e900d5de3fd07c43f5b9ec45ca402a841b555d2c9",
+         "weight": 0.223344,
+         "x": 1,
+         "contribution": 0.534983
+        }
+       ],
+       "detail": {
+        "positive": 10,
+        "negative": 0,
+        "mean": 1
+       }
+      },
+      "F": {
+       "value": 0.621117,
+       "weight": 0.2,
+       "n": 10,
+       "effectiveWeight": 1.302096,
+       "top": [
+        {
+         "kind": "feedback",
+         "id": "0x4f62195c250f533e3e8c8e0b15dee17e133902798a1a1930c0d97f6e5327f8b1",
+         "weight": 0.139419,
+         "x": 0.94,
+         "contribution": 0.285183
+        },
+        {
+         "kind": "feedback",
+         "id": "0x3b3827fd564faf6e6a6d9b494c13a279c850b4ed7aab5eba86f38252b9daef05",
+         "weight": 0.123255,
+         "x": 0.95,
+         "contribution": 0.25785
+        },
+        {
+         "kind": "feedback",
+         "id": "0x01cd841f140456dd21cfbe3301df870c30d6f1a6ccd0b58590af7f7e037736fa",
+         "weight": 0.131088,
+         "x": 0.92,
+         "contribution": 0.255954
+        },
+        {
+         "kind": "feedback",
+         "id": "0x27e2a1655d17a10817938ad363f65252a5cf7352a8a35166edaf34526828f762",
+         "weight": 0.135189,
+         "x": 0.9,
+         "contribution": 0.251392
+        },
+        {
+         "kind": "feedback",
+         "id": "0xe0d1affb84c8c6a79413c049071f3ae606cfc589e1e07d7702bf80e243f2e0a2",
+         "weight": 0.133123,
+         "x": 0.9,
+         "contribution": 0.24755
+        }
+       ],
+       "detail": {
+        "positive": 10,
+        "negative": 0,
+        "mean": 0.900169
+       }
+      },
+      "P": {
+       "value": 0.762947,
+       "weight": 0.15,
+       "n": 10,
+       "effectiveWeight": 2.218472,
+       "top": [
+        {
+         "kind": "payment",
+         "id": "0x9fdbf80b91e7aa1e4cd8db08d8251b9c99068bb321b037cae7208531baf42304",
+         "weight": 0.237537,
+         "x": 1,
+         "contribution": 0.422316
+        },
+        {
+         "kind": "payment",
+         "id": "0x836f8c5ebfc2d987c700c74d68e1b9d6674fb3ae17a0ad84ef17bfe583484a71",
+         "weight": 0.233907,
+         "x": 1,
+         "contribution": 0.415861
+        },
+        {
+         "kind": "payment",
+         "id": "0x3fb83ef429d584d8ead3d32858b5663d127568aba41d2898f388af6f5b385bbd",
+         "weight": 0.230331,
+         "x": 1,
+         "contribution": 0.409505
+        },
+        {
+         "kind": "payment",
+         "id": "0x157bbe185b40baa4df940107de6499fe5c2ac6ef1a351e1cdae09e5e984960f1",
+         "weight": 0.226811,
+         "x": 1,
+         "contribution": 0.403245
+        },
+        {
+         "kind": "payment",
+         "id": "0x8136b6abd07af22dae4705568200283989daa62adbd82d3b12b70ab52748aef1",
+         "weight": 0.223344,
+         "x": 1,
+         "contribution": 0.397082
+        }
+       ],
+       "detail": {
+        "positive": 10,
+        "negative": 0,
+        "mean": 1
+       }
+      },
+      "H": {
+       "value": 0.515261,
+       "weight": 0.15,
+       "n": 10,
+       "effectiveWeight": 2.218472,
+       "top": [],
+       "detail": {
+        "ageDays": 30,
+        "age": 0.660573,
+        "activity": 0.297294,
+        "domainVerified": 0
+       }
+      },
+      "D": {
+       "value": 0.333333,
+       "weight": 0.1,
+       "n": 1,
+       "effectiveWeight": 8.515896,
+       "top": [],
+       "detail": {
+        "nEff": 1,
+        "clusters": 1,
+        "jobs": 10,
+        "raw": 0
+       }
+      },
+      "V": {
+       "value": 0.5,
+       "weight": 0.1,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "X": {
+       "value": 0.766628,
+       "weight": 0.05,
+       "n": 10,
+       "effectiveWeight": 2.285011,
+       "top": [
+        {
+         "kind": "service_request",
+         "id": "0x9e4f425129ba715e4773874bed121d8d42a8a6640966d6d0ddca16da7d709317",
+         "weight": 0.236501,
+         "x": 1,
+         "contribution": 0.137982
+        },
+        {
+         "kind": "service_request",
+         "id": "0x1a01d66c9a8e3310576f891f866fba5e98442f2180ca3ffff27f00a954aea614",
+         "weight": 0.234687,
+         "x": 1,
+         "contribution": 0.136923
+        },
+        {
+         "kind": "service_request",
+         "id": "0xf8d92a7004fa43954b8013430dca6053fa79275e14130b42f37f38e041fa1264",
+         "weight": 0.232886,
+         "x": 1,
+         "contribution": 0.135873
+        },
+        {
+         "kind": "service_request",
+         "id": "0xa445dccd49b4af65d10b28f59462a5b051f841c1d0a59b432b0c6bee8c9f01ee",
+         "weight": 0.2311,
+         "x": 1,
+         "contribution": 0.13483
+        },
+        {
+         "kind": "service_request",
+         "id": "0x7f26a081f1d229f901ee4a3e900d5de3fd07c43f5b9ec45ca402a841b555d2c9",
+         "weight": 0.229327,
+         "x": 1,
+         "contribution": 0.133796
+        }
+       ],
+       "detail": {
+        "positive": 10,
+        "negative": 0,
+        "mean": 1
+       }
+      }
+     },
+     "confidenceDetail": {
+      "nReq": 2.218472,
+      "nFb": 1.302096,
+      "nVal": 0,
+      "base": 0.301409,
+      "ageFactor": 1,
+      "flagFactor": 1
+     },
+     "evidence": [
+      {
+       "kind": "service_request",
+       "id": "0x1a01d66c9a8e3310576f891f866fba5e98442f2180ca3ffff27f00a954aea614",
+       "weight1e6": 233907,
+       "contribution1e6": 697208
+      },
+      {
+       "kind": "service_request",
+       "id": "0x1adb7bc0a66d78024d45f816d4fd1b55f279d4b7de418e8cd85206d517dd32b2",
+       "weight1e6": 216568,
+       "contribution1e6": 650505
+      },
+      {
+       "kind": "service_request",
+       "id": "0x60afb8d6e04b7f90556c4969210ef9f814bdcd1ad838464d09997e363cb7f213",
+       "weight1e6": 213258,
+       "contribution1e6": 641564
+      },
+      {
+       "kind": "service_request",
+       "id": "0x7f26a081f1d229f901ee4a3e900d5de3fd07c43f5b9ec45ca402a841b555d2c9",
+       "weight1e6": 223344,
+       "contribution1e6": 668779
+      },
+      {
+       "kind": "service_request",
+       "id": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+       "weight1e6": 209998,
+       "contribution1e6": 632753
+      },
+      {
+       "kind": "service_request",
+       "id": "0x9e4f425129ba715e4773874bed121d8d42a8a6640966d6d0ddca16da7d709317",
+       "weight1e6": 237537,
+       "contribution1e6": 706964
+      },
+      {
+       "kind": "service_request",
+       "id": "0xa445dccd49b4af65d10b28f59462a5b051f841c1d0a59b432b0c6bee8c9f01ee",
+       "weight1e6": 226811,
+       "contribution1e6": 678118
+      },
+      {
+       "kind": "service_request",
+       "id": "0xc0374dd1d09e875a577f87e74d9a7638b02eb791eabfdc4e3faa8bee15e8bef0",
+       "weight1e6": 219930,
+       "contribution1e6": 659575
+      },
+      {
+       "kind": "service_request",
+       "id": "0xf8d92a7004fa43954b8013430dca6053fa79275e14130b42f37f38e041fa1264",
+       "weight1e6": 230331,
+       "contribution1e6": 687594
+      },
+      {
+       "kind": "service_request",
+       "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+       "weight1e6": 206788,
+       "contribution1e6": 624070
+      },
+      {
+       "kind": "feedback",
+       "id": "0x01cd841f140456dd21cfbe3301df870c30d6f1a6ccd0b58590af7f7e037736fa",
+       "weight1e6": 131088,
+       "contribution1e6": 255954
+      },
+      {
+       "kind": "feedback",
+       "id": "0x1731c82bd5e56b94181c338a846fd29a682512af0c351d1329ebc9befc59f032",
+       "weight1e6": 129084,
+       "contribution1e6": 228038
+      },
+      {
+       "kind": "feedback",
+       "id": "0x27e2a1655d17a10817938ad363f65252a5cf7352a8a35166edaf34526828f762",
+       "weight1e6": 135189,
+       "contribution1e6": 251392
+      },
+      {
+       "kind": "feedback",
+       "id": "0x3b3827fd564faf6e6a6d9b494c13a279c850b4ed7aab5eba86f38252b9daef05",
+       "weight1e6": 123255,
+       "contribution1e6": 257850
+      },
+      {
+       "kind": "feedback",
+       "id": "0x4f62195c250f533e3e8c8e0b15dee17e133902798a1a1930c0d97f6e5327f8b1",
+       "weight1e6": 139419,
+       "contribution1e6": 285183
+      },
+      {
+       "kind": "feedback",
+       "id": "0x5ae74e87856efb86cbd22a687b1aca2b6f1a10625bdefde21b616d132cac1647",
+       "weight1e6": 121371,
+       "contribution1e6": 197484
+      },
+      {
+       "kind": "feedback",
+       "id": "0x99e20bbaeed4ce01303786cdcf26ae3fa080f91603150aa6ce78e917c66a5e9b",
+       "weight1e6": 125168,
+       "contribution1e6": 232758
+      },
+      {
+       "kind": "feedback",
+       "id": "0xa330dd37803a806a6847df45f091a9e93bfcd6c1367c11fb0b0f06f617904a9c",
+       "weight1e6": 127111,
+       "contribution1e6": 236371
+      },
+      {
+       "kind": "feedback",
+       "id": "0xd4188c524f3db7220a478792be53d57470d8dd6e201cdd835bc10bdab62b8153",
+       "weight1e6": 137288,
+       "contribution1e6": 229765
+      },
+      {
+       "kind": "feedback",
+       "id": "0xe0d1affb84c8c6a79413c049071f3ae606cfc589e1e07d7702bf80e243f2e0a2",
+       "weight1e6": 133123,
+       "contribution1e6": 247550
+      },
+      {
+       "kind": "payment",
+       "id": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+       "weight1e6": 206788,
+       "contribution1e6": 367648
+      },
+      {
+       "kind": "payment",
+       "id": "0x157bbe185b40baa4df940107de6499fe5c2ac6ef1a351e1cdae09e5e984960f1",
+       "weight1e6": 226811,
+       "contribution1e6": 403245
+      },
+      {
+       "kind": "payment",
+       "id": "0x28ab85203f770309015d67de58caac39db7e68f02f2c6642dfdc1000eee93f40",
+       "weight1e6": 216568,
+       "contribution1e6": 385035
+      },
+      {
+       "kind": "payment",
+       "id": "0x3fb83ef429d584d8ead3d32858b5663d127568aba41d2898f388af6f5b385bbd",
+       "weight1e6": 230331,
+       "contribution1e6": 409505
+      },
+      {
+       "kind": "payment",
+       "id": "0x64d7cd96676e6fbed965aea8d9636c2d2d9e8077715850784855cb4da42df8b8",
+       "weight1e6": 213258,
+       "contribution1e6": 379150
+      },
+      {
+       "kind": "payment",
+       "id": "0x759d87e3bcc57292635ae57d514719f58456ea28ac8d9dfb4e69a405a5c01414",
+       "weight1e6": 209998,
+       "contribution1e6": 373355
+      },
+      {
+       "kind": "payment",
+       "id": "0x8136b6abd07af22dae4705568200283989daa62adbd82d3b12b70ab52748aef1",
+       "weight1e6": 223344,
+       "contribution1e6": 397082
+      },
+      {
+       "kind": "payment",
+       "id": "0x836f8c5ebfc2d987c700c74d68e1b9d6674fb3ae17a0ad84ef17bfe583484a71",
+       "weight1e6": 233907,
+       "contribution1e6": 415861
+      },
+      {
+       "kind": "payment",
+       "id": "0x9fdbf80b91e7aa1e4cd8db08d8251b9c99068bb321b037cae7208531baf42304",
+       "weight1e6": 237537,
+       "contribution1e6": 422316
+      },
+      {
+       "kind": "payment",
+       "id": "0xb2a9dd4014184b42ed06c36a440feeb047b5d08a335b2cc7e076d3645ea13b4d",
+       "weight1e6": 219930,
+       "contribution1e6": 391012
+      },
+      {
+       "kind": "risk_flag",
+       "id": "0x709e360a7f417aa48b08c973fc2ced5ea7cc59ce77f9819f0ab067603fb0ad8c",
+       "weight1e6": 1000000,
+       "contribution1e6": 0
+      }
+     ]
+    }
+   },
+   "outputHash": "0xb8514c98bf9594e1c439cf6d1cff741aaa18698e70323206dedcbb187e41dccb"
+  }
+ }
+}

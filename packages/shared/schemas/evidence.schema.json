@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chainpe.dev/schemas/evidence.schema.json",
+  "title": "ChainPe evidence bundle (submitCompletion evidenceHash target)",
+  "description": "evidenceHash = keccak256(canonical JSON bytes). providerSignature = EIP-191 by the provider agentWallet over keccak256 of this JSON without the signature field.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "requestId",
+    "paymentId",
+    "serviceId",
+    "providerAgentId",
+    "outputHash",
+    "startedAt",
+    "finishedAt"
+  ],
+  "properties": {
+    "schema": { "const": "chainpe.evidence.v1" },
+    "requestId": { "$ref": "#/$defs/bytes32" },
+    "paymentId": { "$ref": "#/$defs/bytes32" },
+    "serviceId": { "$ref": "#/$defs/bytes32" },
+    "providerAgentId": { "type": "integer", "minimum": 1 },
+    "consumerAgentId": { "type": "integer", "minimum": 0 },
+    "inputHash": { "$ref": "#/$defs/bytes32" },
+    "outputHash": { "$ref": "#/$defs/bytes32" },
+    "outputUri": { "type": "string", "pattern": "^(https://|ipfs://)", "maxLength": 512 },
+    "outputMediaType": { "type": "string", "pattern": "^[a-z]+/[a-zA-Z0-9.+-]+$" },
+    "startedAt": { "type": "string", "format": "date-time" },
+    "finishedAt": { "type": "string", "format": "date-time" },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "name"],
+      "properties": {
+        "provider": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 128 }
+      }
+    },
+    "toolCalls": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "argsHash": { "$ref": "#/$defs/bytes32" },
+          "resultHash": { "$ref": "#/$defs/bytes32" }
+        }
+      }
+    },
+    "providerSignature": { "type": "string", "pattern": "^0x[0-9a-fA-F]{130}$" }
+  },
+  "$defs": {
+    "bytes32": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" }
+  }
+}

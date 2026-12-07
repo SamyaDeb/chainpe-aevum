@@ -1,0 +1,40 @@
+# ChainPe on Aevum. Aevum (cdk-erigon validium) has no Cancun opcodes: TSTORE/TLOAD/MCOPY/BLOBBASEFEE/BLOBHASH are invalid.
+# Every profile MUST keep evm_version = "shanghai". `npm run check:opcodes` enforces this and scans the bytecode.
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+cache_path = "cache"
+libs = ["lib"]
+solc_version = "0.8.28"
+auto_detect_solc = false
+evm_version = "shanghai"
+optimizer = true
+optimizer_runs = 200
+via_ir = false
+bytecode_hash = "ipfs"
+cbor_metadata = true
+fs_permissions = [{ access = "read", path = "./deployments" }, { access = "write", path = "../packages/shared/test" }, { access = "read", path = "../packages/trust-engine/test" }]
+# The vendored ERC-8004 registries (upstream, unmodified) are built with via-IR, as upstream does (its hardhat config sets
+# viaIR: true; ReputationRegistryUpgradeable hits "stack too deep" without it). ChainPe contracts stay on via_ir = false.
+# ChainPe code and tests never import the vendor files (tests use deployCode), so the restriction stays on these files.
+additional_compiler_profiles = [{ name = "erc8004", via_ir = true }]
+compilation_restrictions = [{ paths = "src/vendor/erc8004/**", via_ir = true }]
+
+[fuzz]
+runs = 256
+
+[invariant]
+runs = 256
+depth = 64
+
+[profile.ci]
+evm_version = "shanghai"
+verbosity = 3
+
+[profile.ci.fuzz]
+runs = 1000
+
+[fmt]
+line_length = 120

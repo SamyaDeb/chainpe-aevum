@@ -1,0 +1,50 @@
+{
+  "name": "@chainpe-aevum/dashboard",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Developer dashboard: Vite, React 18, Tailwind 3, wagmi 2 + RainbowKit 2, TanStack Query 5",
+  "scripts": {
+    "dev": "vite",
+    "dev:mock": "VITE_MOCK=1 vite",
+    "build": "vite build",
+    "build:mock": "VITE_MOCK=1 vite build --outDir dist-mock",
+    "preview": "vite preview",
+    "preview:mock": "vite preview --outDir dist-mock --host 127.0.0.1 --port 4174 --strictPort",
+    "test:e2e": "playwright test",
+    "test:e2e:stack": "playwright test -c playwright.stack.config.ts"
+  },
+  "dependencies": {
+    "@chainpe-aevum/agent-discovery": "0.0.0",
+    "@chainpe-aevum/shared": "0.0.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@radix-ui/react-dialog": "1.3.1",
+    "@radix-ui/react-popover": "1.3.1",
+    "@radix-ui/react-tabs": "1.2.1",
+    "@radix-ui/react-toast": "1.3.1",
+    "@radix-ui/react-tooltip": "1.4.1",
+    "@rainbow-me/rainbowkit": "2.2.11",
+    "@tanstack/react-query": "5.105.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-force-graph-2d": "1.29.2",
+    "react-router-dom": "7.18.5",
+    "viem": "2.57.12",
+    "wagmi": "2.19.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "6.2.1",
+    "autoprefixer": "10.6.2",
+    "jsdom": "30.1.3",
+    "postcss": "8.5.32",
+    "tailwindcss": "3.4.19"
+  }
+}

@@ -1,0 +1,630 @@
+{
+ "id": "TE-06",
+ "title": "A↔B mutual 100 ratings within a day, otherwise isolated",
+ "specHash": "0x432c6a31c84554f5cd84764beb3f971b25246697eb40086e92bc1be1bcf3e4cf",
+ "config": {
+  "neutralFunders": [
+   "0x33d1000000000000000000000000000000000acc"
+  ],
+  "sharedHostSuffixes": [
+   "vercel.app",
+   "railway.app"
+  ],
+  "chainpeValidators": [
+   "0x00000000000000000000000000000000000c0de1"
+  ]
+ },
+ "subjects": [
+  "1",
+  "2"
+ ],
+ "variants": {
+  "main": {
+   "evalTime": 1796083200,
+   "world": {
+    "agents": [
+     {
+      "agentId": "1",
+      "owner": "0xa000000000000000000000000000000000000001",
+      "wallet": "0xb000000000000000000000000000000000000001",
+      "registeredAt": 1794355200,
+      "registeredBlock": 97177600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     },
+     {
+      "agentId": "2",
+      "owner": "0xa000000000000000000000000000000000000002",
+      "wallet": "0xb000000000000000000000000000000000000002",
+      "registeredAt": 1794355200,
+      "registeredBlock": 97177600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     }
+    ],
+    "requests": [
+     {
+      "requestId": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+      "paymentId": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+      "block": 97955200,
+      "logIndex": 2,
+      "provider": "2",
+      "consumer": "1",
+      "payer": "0xb000000000000000000000000000000000000001",
+      "mode": "direct",
+      "outcome": "satisfied",
+      "payerShareBps": null,
+      "amountAtomic": "100000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 1,
+      "paidAt": 1795909800,
+      "terminalAt": 1795910400,
+      "confirmedAt": 1795910100,
+      "priceAtomic": "100000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     },
+     {
+      "requestId": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+      "paymentId": "0x759d87e3bcc57292635ae57d514719f58456ea28ac8d9dfb4e69a405a5c01414",
+      "block": 97956100,
+      "logIndex": 3,
+      "provider": "1",
+      "consumer": "2",
+      "payer": "0xb000000000000000000000000000000000000002",
+      "mode": "direct",
+      "outcome": "satisfied",
+      "payerShareBps": null,
+      "amountAtomic": "100000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 1,
+      "paidAt": 1795911600,
+      "terminalAt": 1795912200,
+      "confirmedAt": 1795911900,
+      "priceAtomic": "100000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     }
+    ],
+    "feedback": [
+     {
+      "agentId": "2",
+      "client": "0xb000000000000000000000000000000000000001",
+      "clientAgentId": "1",
+      "feedbackIndex": 1,
+      "value": 100,
+      "requestId": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+      "block": 97957000,
+      "logIndex": 4,
+      "time": 1795914000,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 1
+     },
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 1,
+      "value": 100,
+      "requestId": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+      "block": 97959700,
+      "logIndex": 5,
+      "time": 1795919400,
+      "counted": true,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 1
+     }
+    ],
+    "validations": [],
+    "paymentFailures": [],
+    "transfers": [],
+    "raters": {},
+    "overrides": {}
+   },
+   "expected": {
+    "1": {
+     "agentId": "1",
+     "modelVersion": 1,
+     "evalTime": 1796083200,
+     "score": 41,
+     "confidence": 12,
+     "raw": 50.994408,
+     "components": {
+      "S": 0.51716,
+      "F": 0.5,
+      "P": 0.665356,
+      "H": 0.42131,
+      "D": 0.333333,
+      "V": 0.5,
+      "X": 0.686421
+     },
+     "riskFlags": [
+      {
+       "code": "RECIPROCAL_FEEDBACK",
+       "bit": 1,
+       "severity": "medium",
+       "related": [
+        "2"
+       ],
+       "evidence": {
+        "key": "1|2",
+        "rule": "RECIPROCAL_FEEDBACK",
+        "a": "1",
+        "b": "2",
+        "aToB": 100,
+        "bToA": 100,
+        "hoursApart": 1.5,
+        "mutualShareA": 1,
+        "mutualShareB": 1
+       }
+      },
+      {
+       "code": "CIRCULAR_FLOW",
+       "bit": 2,
+       "severity": "medium",
+       "related": [
+        "2"
+       ],
+       "evidence": {
+        "key": "1,2",
+        "rule": "CIRCULAR_FLOW",
+        "cycles": 1,
+        "length": 2,
+        "path": [
+         "1",
+         "2"
+        ],
+        "requestIds": [
+         "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+         "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93"
+        ],
+        "spanSeconds": 1800
+       }
+      }
+     ],
+     "riskFlagsMask": 6,
+     "explanations": {
+      "S": {
+       "value": 0.51716,
+       "weight": 0.25,
+       "n": 1,
+       "effectiveWeight": 0.106617,
+       "top": [
+        {
+         "kind": "service_request",
+         "id": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+         "weight": 0.106617,
+         "x": 1,
+         "contribution": 0.428993
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 1
+       }
+      },
+      "F": {
+       "value": 0.5,
+       "weight": 0.2,
+       "n": 1,
+       "effectiveWeight": 0,
+       "top": [
+        {
+         "kind": "feedback",
+         "id": "0x5ae74e87856efb86cbd22a687b1aca2b6f1a10625bdefde21b616d132cac1647",
+         "weight": 0,
+         "x": 1,
+         "contribution": 0
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "P": {
+       "value": 0.665356,
+       "weight": 0.15,
+       "n": 2,
+       "effectiveWeight": 0.988247,
+       "top": [
+        {
+         "kind": "payment",
+         "id": "0x759d87e3bcc57292635ae57d514719f58456ea28ac8d9dfb4e69a405a5c01414",
+         "weight": 0.494203,
+         "x": 1,
+         "contribution": 1.240367
+        },
+        {
+         "kind": "payment",
+         "id": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+         "weight": 0.494044,
+         "x": 1,
+         "contribution": 1.239969
+        }
+       ],
+       "detail": {
+        "positive": 2,
+        "negative": 0,
+        "mean": 1
+       }
+      },
+      "H": {
+       "value": 0.42131,
+       "weight": 0.15,
+       "n": 2,
+       "effectiveWeight": 0.988247,
+       "top": [],
+       "detail": {
+        "ageDays": 20,
+        "age": 0.585654,
+        "activity": 0.174792,
+        "domainVerified": 0
+       }
+      },
+      "D": {
+       "value": 0.333333,
+       "weight": 0.1,
+       "n": 1,
+       "effectiveWeight": 1.473711,
+       "top": [],
+       "detail": {
+        "nEff": 1,
+        "clusters": 1,
+        "jobs": 2,
+        "raw": 0
+       }
+      },
+      "V": {
+       "value": 0.5,
+       "weight": 0.1,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "X": {
+       "value": 0.686421,
+       "weight": 0.05,
+       "n": 2,
+       "effectiveWeight": 1.188985,
+       "top": [
+        {
+         "kind": "service_request",
+         "id": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+         "weight": 0.59454,
+         "x": 1,
+         "contribution": 0.466089
+        },
+        {
+         "kind": "service_request",
+         "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+         "weight": 0.594445,
+         "x": 1,
+         "contribution": 0.466014
+        }
+       ],
+       "detail": {
+        "positive": 2,
+        "negative": 0,
+        "mean": 1
+       }
+      }
+     },
+     "confidenceDetail": {
+      "nReq": 0.988247,
+      "nFb": 0,
+      "nVal": 0,
+      "base": 0.116206,
+      "ageFactor": 1,
+      "flagFactor": 1
+     },
+     "evidence": [
+      {
+       "kind": "service_request",
+       "id": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+       "weight1e6": 106617,
+       "contribution1e6": 895082
+      },
+      {
+       "kind": "service_request",
+       "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+       "weight1e6": 0,
+       "contribution1e6": 466014
+      },
+      {
+       "kind": "feedback",
+       "id": "0x5ae74e87856efb86cbd22a687b1aca2b6f1a10625bdefde21b616d132cac1647",
+       "weight1e6": 0,
+       "contribution1e6": 0
+      },
+      {
+       "kind": "payment",
+       "id": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+       "weight1e6": 494044,
+       "contribution1e6": 1239969
+      },
+      {
+       "kind": "payment",
+       "id": "0x759d87e3bcc57292635ae57d514719f58456ea28ac8d9dfb4e69a405a5c01414",
+       "weight1e6": 494203,
+       "contribution1e6": 1240367
+      },
+      {
+       "kind": "risk_flag",
+       "id": "0x0cc2840ac3a289e2e95792ae68daa9e3985597403146f722874ec62be080d174",
+       "weight1e6": 1000000,
+       "contribution1e6": -5000000
+      },
+      {
+       "kind": "risk_flag",
+       "id": "0x6896cbdaf6aadf6f98566f9614cfc6cfa050f9c8e1398ae4369ad69af0c5f35a",
+       "weight1e6": 1000000,
+       "contribution1e6": -5000000
+      }
+     ]
+    },
+    "2": {
+     "agentId": "2",
+     "modelVersion": 1,
+     "evalTime": 1796083200,
+     "score": 41,
+     "confidence": 12,
+     "raw": 50.99428,
+     "components": {
+      "S": 0.517155,
+      "F": 0.5,
+      "P": 0.665356,
+      "H": 0.42131,
+      "D": 0.333333,
+      "V": 0.5,
+      "X": 0.686421
+     },
+     "riskFlags": [
+      {
+       "code": "RECIPROCAL_FEEDBACK",
+       "bit": 1,
+       "severity": "medium",
+       "related": [
+        "1"
+       ],
+       "evidence": {
+        "key": "1|2",
+        "rule": "RECIPROCAL_FEEDBACK",
+        "a": "1",
+        "b": "2",
+        "aToB": 100,
+        "bToA": 100,
+        "hoursApart": 1.5,
+        "mutualShareA": 1,
+        "mutualShareB": 1
+       }
+      },
+      {
+       "code": "CIRCULAR_FLOW",
+       "bit": 2,
+       "severity": "medium",
+       "related": [
+        "1"
+       ],
+       "evidence": {
+        "key": "1,2",
+        "rule": "CIRCULAR_FLOW",
+        "cycles": 1,
+        "length": 2,
+        "path": [
+         "1",
+         "2"
+        ],
+        "requestIds": [
+         "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+         "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93"
+        ],
+        "spanSeconds": 1800
+       }
+      }
+     ],
+     "riskFlagsMask": 6,
+     "explanations": {
+      "S": {
+       "value": 0.517155,
+       "weight": 0.25,
+       "n": 1,
+       "effectiveWeight": 0.106584,
+       "top": [
+        {
+         "kind": "service_request",
+         "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+         "weight": 0.106584,
+         "x": 1,
+         "contribution": 0.428865
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 1
+       }
+      },
+      "F": {
+       "value": 0.5,
+       "weight": 0.2,
+       "n": 1,
+       "effectiveWeight": 0,
+       "top": [
+        {
+         "kind": "feedback",
+         "id": "0xb0d9cbfe2cd7ba1aefcd8388007079cbbebce688655f022db65b0d56d66187c6",
+         "weight": 0,
+         "x": 1,
+         "contribution": 0
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "P": {
+       "value": 0.665356,
+       "weight": 0.15,
+       "n": 2,
+       "effectiveWeight": 0.988247,
+       "top": [
+        {
+         "kind": "payment",
+         "id": "0x759d87e3bcc57292635ae57d514719f58456ea28ac8d9dfb4e69a405a5c01414",
+         "weight": 0.494203,
+         "x": 1,
+         "contribution": 1.240367
+        },
+        {
+         "kind": "payment",
+         "id": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+         "weight": 0.494044,
+         "x": 1,
+         "contribution": 1.239969
+        }
+       ],
+       "detail": {
+        "positive": 2,
+        "negative": 0,
+        "mean": 1
+       }
+      },
+      "H": {
+       "value": 0.42131,
+       "weight": 0.15,
+       "n": 2,
+       "effectiveWeight": 0.988247,
+       "top": [],
+       "detail": {
+        "ageDays": 20,
+        "age": 0.585654,
+        "activity": 0.174792,
+        "domainVerified": 0
+       }
+      },
+      "D": {
+       "value": 0.333333,
+       "weight": 0.1,
+       "n": 1,
+       "effectiveWeight": 1.473711,
+       "top": [],
+       "detail": {
+        "nEff": 1,
+        "clusters": 1,
+        "jobs": 2,
+        "raw": 0
+       }
+      },
+      "V": {
+       "value": 0.5,
+       "weight": 0.1,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "X": {
+       "value": 0.686421,
+       "weight": 0.05,
+       "n": 2,
+       "effectiveWeight": 1.188985,
+       "top": [
+        {
+         "kind": "service_request",
+         "id": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+         "weight": 0.59454,
+         "x": 1,
+         "contribution": 0.466089
+        },
+        {
+         "kind": "service_request",
+         "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+         "weight": 0.594445,
+         "x": 1,
+         "contribution": 0.466014
+        }
+       ],
+       "detail": {
+        "positive": 2,
+        "negative": 0,
+        "mean": 1
+       }
+      }
+     },
+     "confidenceDetail": {
+      "nReq": 0.988247,
+      "nFb": 0,
+      "nVal": 0,
+      "base": 0.116206,
+      "ageFactor": 1,
+      "flagFactor": 1
+     },
+     "evidence": [
+      {
+       "kind": "service_request",
+       "id": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+       "weight1e6": 0,
+       "contribution1e6": 466089
+      },
+      {
+       "kind": "service_request",
+       "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+       "weight1e6": 106584,
+       "contribution1e6": 894879
+      },
+      {
+       "kind": "feedback",
+       "id": "0xb0d9cbfe2cd7ba1aefcd8388007079cbbebce688655f022db65b0d56d66187c6",
+       "weight1e6": 0,
+       "contribution1e6": 0
+      },
+      {
+       "kind": "payment",
+       "id": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+       "weight1e6": 494044,
+       "contribution1e6": 1239969
+      },
+      {
+       "kind": "payment",
+       "id": "0x759d87e3bcc57292635ae57d514719f58456ea28ac8d9dfb4e69a405a5c01414",
+       "weight1e6": 494203,
+       "contribution1e6": 1240367
+      },
+      {
+       "kind": "risk_flag",
+       "id": "0x00a5e3f099c5bc2f5b5c6abf197f2cf6f5deb1ed0ba9dba35513709516cd92a6",
+       "weight1e6": 1000000,
+       "contribution1e6": -5000000
+      },
+      {
+       "kind": "risk_flag",
+       "id": "0x7861c40e4a0dae6f5b7ba4db0ca75062345645f4ee4b3d5a89d695291d12bc5d",
+       "weight1e6": 1000000,
+       "contribution1e6": -5000000
+      }
+     ]
+    }
+   },
+   "outputHash": "0xd13584e6d084bfa240bfbf4005cb4d0be3471132c8c66d708080c7edc0ec4084"
+  }
+ }
+}

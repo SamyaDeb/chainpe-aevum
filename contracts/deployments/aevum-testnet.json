@@ -1,0 +1,251 @@
+{
+  "network": "aevum-testnet",
+  "chainId": 44005,
+  "deployedAtBlock": 5088828,
+  "deployer": "0x5A35b52F7751BC9c5650A42e70bcFBBFB93D17a9",
+  "admin": "0x5A35b52F7751BC9c5650A42e70bcFBBFB93D17a9",
+  "token": {
+    "address": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "symbol": "tUSD8",
+    "decimals": 6
+  },
+  "erc8004Canonical": false,
+  "identityShared": true,
+  "erc8004Label": "ERC-8004 identity registry deployed by the tUSD8 deployer; reputation and validation registries deployed by ChainPe (upstream code)",
+  "erc8004Upstream": {
+    "repo": "https://github.com/erc-8004/erc-8004-contracts",
+    "commit": "b9e466c250744a7e06b13dff9d3c2844ed64f825"
+  },
+  "contracts": {
+    "identityRegistry": {
+      "proxy": "0xF45E7f39Caba1d2055f613970575a7e7069636Be",
+      "implementation": "0x57F5B243Fb3648973a8a7Dd53081F82F32135934",
+      "contract": "IdentityRegistryUpgradeable",
+      "external": true
+    },
+    "reputationRegistry": {
+      "proxy": "0xb486a8c34ca36D3D474442bdc4FF43Db3e078F2E",
+      "implementation": "0x1284092e81925E8b49EC1D49661A47843f44Ee4d",
+      "tx": "0xabebcba97c0b4cec465940b511812b8ec018d782553373d24d5b6e56ce9313f3",
+      "block": 5088828,
+      "contract": "ReputationRegistryUpgradeable",
+      "implementationTx": "0xa5cd7a5e8aeef91ffa48b82695bb246ee29f63ce76596fbffe373793e2282d9d"
+    },
+    "validationRegistry": {
+      "proxy": "0x3853Ec02f2fF83BcE579aF5e66fcEFC615abcb7f",
+      "implementation": "0x1A86e4376f28669dbf02bE76B7B73e7Bb3cAe357",
+      "tx": "0x31766f20e29cbc34a50f00fa722076d6adce709c1bb8a64cdd73ab6d437d2307",
+      "block": 5088837,
+      "contract": "ValidationRegistryUpgradeable",
+      "implementationTx": "0x62017aa36b819f4bd52161c19c9e8732765057e0e37ef14a3cba3be0f8d839ab"
+    },
+    "serviceRegistry": {
+      "address": "0xE71a9b6C19e66137ee0c0E55905312bDA2678a19",
+      "tx": "0xa867b05bb06bf9f4f83e287815f490b05392ed63316ce9d37a2ff64c2e57005e",
+      "block": 5088894,
+      "contract": "ServiceRegistry"
+    },
+    "chainPePayment": {
+      "address": "0x46a88996293a082a17Bf88e39F6B5C742bEb66C3",
+      "tx": "0xab9bbfbb6dc2d15f695008836a79463b718d67dd3833014f5ba50e2bbd7829cc",
+      "block": 5088896,
+      "contract": "ChainPePayment"
+    },
+    "agentPaymentEscrow": {
+      "address": "0x7E7cd05D71de94Ed2eAd7fdc6ddA8cc854dc9620",
+      "tx": "0x81408190ac27b8f9d1fd01f6386c6a44698dbdbcdbda2eae30679f5ac80abd71",
+      "block": 5088898,
+      "contract": "AgentPaymentEscrow"
+    },
+    "trustScoreRegistry": {
+      "address": "0xb27591CF4a705A94240262A40ec5AdE776a50C2c",
+      "tx": "0xae4bf53992671516fe8bde31c6d3a95db5c037526e43d329ec639b382d7f26fc",
+      "block": 5088892,
+      "contract": "TrustScoreRegistry"
+    },
+    "paymentPolicy": {
+      "address": "0xF99a40840E2d1Dd920716969E8bD39159190f04a",
+      "tx": "0x062b71da16e85f946abb03301991646b04d996b4410da93990f8d37e828afafa",
+      "block": 5088900,
+      "contract": "PaymentPolicy"
+    }
+  },
+  "erc8004Bootstrap": {
+    "contract": "HardhatMinimalUUPS",
+    "address": "0x00e65030b61EbfAa9F24Efe889942bEA2197e528",
+    "tx": "0x4f38dbb304b9218a9f2be1f6861a9999b2acc6fb00ada239c36526e67c569330",
+    "block": 5088826
+  },
+  "roles": {
+    "admin": "0x5A35b52F7751BC9c5650A42e70bcFBBFB93D17a9",
+    "pauser": ["0x000C2b1feeFE1DE35D569b8b1df0060AE39750E2"],
+    "arbiter": ["0xfe0EB6708447193A9f033B5136ABA8dC68109080"],
+    "scorer": ["0x6d401d36B750d54A3578a86E2E888E1b426c948e"]
+  },
+  "trustModels": {
+    "1": "0x432c6a31c84554f5cd84764beb3f971b25246697eb40086e92bc1be1bcf3e4cf",
+    "2": "0x5b0f9e9f4b08ef8c4b5ccd4fd62bfac50cd5f472e1eebbf5aaccd05b691ef25c"
+  },
+  "compiler": {
+    "solc": "0.8.28",
+    "evmVersion": "shanghai",
+    "optimizerRuns": 200,
+    "viaIR": {
+      "chainpe": false,
+      "erc8004Vendor": true
+    }
+  },
+  "verified": {
+    "reputationRegistry": "https://explorer-test.qday.info/address/0xb486a8c34ca36D3D474442bdc4FF43Db3e078F2E#code",
+    "validationRegistry": "https://explorer-test.qday.info/address/0x3853Ec02f2fF83BcE579aF5e66fcEFC615abcb7f#code",
+    "serviceRegistry": "https://explorer-test.qday.info/address/0xE71a9b6C19e66137ee0c0E55905312bDA2678a19#code",
+    "chainPePayment": "https://explorer-test.qday.info/address/0x46a88996293a082a17Bf88e39F6B5C742bEb66C3#code",
+    "agentPaymentEscrow": "https://explorer-test.qday.info/address/0x7E7cd05D71de94Ed2eAd7fdc6ddA8cc854dc9620#code",
+    "trustScoreRegistry": "https://explorer-test.qday.info/address/0xb27591CF4a705A94240262A40ec5AdE776a50C2c#code",
+    "paymentPolicy": "https://explorer-test.qday.info/address/0xF99a40840E2d1Dd920716969E8bD39159190f04a#code"
+  },
+  "source": {
+    "scripts": ["DeployErc8004.s.sol", "DeployChainPe.s.sol"],
+    "broadcastDir": "broadcast",
+    "gitCommit": "aa095dd62438f2d2f91b5a08821aa96da3333c30"
+  },
+  "generatedBy": "contracts/script/write-deployment.mjs",
+  "generatedAt": "2026-12-07T06:13:06.176Z",
+  "history": [
+    {
+      "label": "v1",
+      "retiredAt": "2026-12-04T21:40:18.417Z",
+      "deployedAtBlock": 4804033,
+      "contracts": {
+        "serviceRegistry": {
+          "address": "0xEa70BBAD836669d9FDBB682f24C84f83C09582eD",
+          "tx": "0x0be93c5f6899831996a489a87f01a1072384a6aa602be526b4b55caedc38b61b",
+          "block": 4804035,
+          "contract": "ServiceRegistry"
+        },
+        "chainPePayment": {
+          "address": "0xcf7B7b710eAfc78f0eD8d7fD438B404b36231c72",
+          "tx": "0x6d7e98798c3f3d418a5762e8c570aca52b8a230f37fc26f355b495c401f5d2e1",
+          "block": 4804037,
+          "contract": "ChainPePayment"
+        },
+        "agentPaymentEscrow": {
+          "address": "0x087164D06598703ffA9cC5db2e8Ee58a79156cf7",
+          "tx": "0x48a2c87ace0eadba48ebb637b400558a4bbd9a1b63362d229acb33e445dbfa79",
+          "block": 4804039,
+          "contract": "AgentPaymentEscrow"
+        },
+        "trustScoreRegistry": {
+          "address": "0x416a3CF988096a0f03970105CAa61a4447C4C8f8",
+          "tx": "0x2b76d47eb90a321bcbd475bdc7fb92feab25c761a9d988601fdbfc3801b926de",
+          "block": 4804033,
+          "contract": "TrustScoreRegistry"
+        },
+        "paymentPolicy": {
+          "address": "0x6e61d632FE4Ab478ede74B2ff9265125908838B6",
+          "tx": "0x9fae461e5e6185d8c13f6f29c8bcffacecbc4f150e62f7b75d406238b56e2362",
+          "block": 4804041,
+          "contract": "PaymentPolicy"
+        }
+      },
+      "roles": {
+        "pauser": ["0x5A35b52F7751BC9c5650A42e70bcFBBFB93D17a9"],
+        "arbiter": ["0x5A35b52F7751BC9c5650A42e70bcFBBFB93D17a9"],
+        "scorer": ["0x6d401d36B750d54A3578a86E2E888E1b426c948e"]
+      },
+      "trustModels": {
+        "1": "0x432c6a31c84554f5cd84764beb3f971b25246697eb40086e92bc1be1bcf3e4cf"
+      },
+      "verified": {
+        "serviceRegistry": "https://explorer-test.qday.info/address/0xEa70BBAD836669d9FDBB682f24C84f83C09582eD#code",
+        "chainPePayment": "https://explorer-test.qday.info/address/0xcf7B7b710eAfc78f0eD8d7fD438B404b36231c72#code",
+        "agentPaymentEscrow": "https://explorer-test.qday.info/address/0x087164D06598703ffA9cC5db2e8Ee58a79156cf7#code",
+        "trustScoreRegistry": "https://explorer-test.qday.info/address/0x416a3CF988096a0f03970105CAa61a4447C4C8f8#code",
+        "paymentPolicy": "https://explorer-test.qday.info/address/0x6e61d632FE4Ab478ede74B2ff9265125908838B6#code"
+      },
+      "gitCommit": "unknown"
+    },
+    {
+      "label": "v2",
+      "retiredAt": "2026-12-07T06:13:06.176Z",
+      "deployedAtBlock": 4888152,
+      "contracts": {
+        "identityRegistry": {
+          "proxy": "0x0F384d4AedD450614F258D209EFD81138a6F983f",
+          "implementation": "0x73a64bD022416fb332bB3edF3A1Aa634a3385B86",
+          "tx": "0x236ebce162d5b2643840c9f65818f8349e233a873d8f0f4678a9fe508f06cd33",
+          "block": 4803943,
+          "contract": "IdentityRegistryUpgradeable",
+          "implementationTx": "0x77bea58a9af83d1eb2fe1527cf25ab0f3c9b5637c8cef3694f37b75661fab1f8"
+        },
+        "reputationRegistry": {
+          "proxy": "0xf73a4DFd6b0bdD4f6c3726485dC37c6f15E620b5",
+          "implementation": "0x5fD4106B56B03EBD0bb5792fFD36B6Ae0637cBFb",
+          "tx": "0xd40cf5f0b22f270d17b6909f14a9b9e7d109646022cb37d6b224cf03d1851b95",
+          "block": 4803953,
+          "contract": "ReputationRegistryUpgradeable",
+          "implementationTx": "0x93c19ebcd182f8e4f4108c3e06be09d6aca42a84e7b8312e353f4f219a9d5668"
+        },
+        "validationRegistry": {
+          "proxy": "0xdf812E304E824233D4Be333EE506e3d7B5986188",
+          "implementation": "0x6EBc418F5d9041472a29F705E574012Af3209dEd",
+          "tx": "0x191f797370cdc3b671f40bed2e9a6eb969473dfeafc6ab7e058c73f186970104",
+          "block": 4803961,
+          "contract": "ValidationRegistryUpgradeable",
+          "implementationTx": "0x99cc4bdaf7655d48562b939403edff4a6b583900a665688a6233750b70ed6ae7"
+        },
+        "serviceRegistry": {
+          "address": "0x6f07D8Ce38E9fe90a36CEfB53fDD758e9d5D7922",
+          "tx": "0x07771d3b11f2c36b135ebae91575150904d6ee18a21fdef47a2492322eb7f1f2",
+          "block": 4888155,
+          "contract": "ServiceRegistry"
+        },
+        "chainPePayment": {
+          "address": "0x55249983A66eb568a2F46Ec9363dCde839907eF9",
+          "tx": "0x6993001f3a205c280114daa6c405f99917ce6077c84a5bf10855d44b9f5448d0",
+          "block": 4888157,
+          "contract": "ChainPePayment"
+        },
+        "agentPaymentEscrow": {
+          "address": "0x3CE904D8D7021A47C2061fd185ACF7397Be849B0",
+          "tx": "0x9c67dc011b283bbf370379728364e79a12acdd836cd7639110e8b96a19e6b631",
+          "block": 4888159,
+          "contract": "AgentPaymentEscrow"
+        },
+        "trustScoreRegistry": {
+          "address": "0x947D88F1f4518b6f12788E7c554D5cc00F0A82e4",
+          "tx": "0xd5108993dbb0afbd6723317173ea6c80b400a7e46e048cbc152fe4ce501f6401",
+          "block": 4888152,
+          "contract": "TrustScoreRegistry"
+        },
+        "paymentPolicy": {
+          "address": "0x21ec605296510FAe5d0e2b399a36032c7F1fAD3d",
+          "tx": "0x7c765ad8e74c307a673abfe1ea56400c92463c5764aae8f28529deafc9cb3e3d",
+          "block": 4888162,
+          "contract": "PaymentPolicy"
+        }
+      },
+      "roles": {
+        "admin": "0x5A35b52F7751BC9c5650A42e70bcFBBFB93D17a9",
+        "pauser": ["0x000C2b1feeFE1DE35D569b8b1df0060AE39750E2"],
+        "arbiter": ["0xfe0EB6708447193A9f033B5136ABA8dC68109080"],
+        "scorer": ["0x6d401d36B750d54A3578a86E2E888E1b426c948e"]
+      },
+      "trustModels": {
+        "1": "0x432c6a31c84554f5cd84764beb3f971b25246697eb40086e92bc1be1bcf3e4cf",
+        "2": "0x5b0f9e9f4b08ef8c4b5ccd4fd62bfac50cd5f472e1eebbf5aaccd05b691ef25c"
+      },
+      "verified": {
+        "identityRegistry": "https://explorer-test.qday.info/address/0x0F384d4AedD450614F258D209EFD81138a6F983f#code",
+        "reputationRegistry": "https://explorer-test.qday.info/address/0xf73a4DFd6b0bdD4f6c3726485dC37c6f15E620b5#code",
+        "validationRegistry": "https://explorer-test.qday.info/address/0xdf812E304E824233D4Be333EE506e3d7B5986188#code",
+        "serviceRegistry": "https://explorer-test.qday.info/address/0x6f07D8Ce38E9fe90a36CEfB53fDD758e9d5D7922#code",
+        "chainPePayment": "https://explorer-test.qday.info/address/0x55249983A66eb568a2F46Ec9363dCde839907eF9#code",
+        "agentPaymentEscrow": "https://explorer-test.qday.info/address/0x3CE904D8D7021A47C2061fd185ACF7397Be849B0#code",
+        "trustScoreRegistry": "https://explorer-test.qday.info/address/0x947D88F1f4518b6f12788E7c554D5cc00F0A82e4#code",
+        "paymentPolicy": "https://explorer-test.qday.info/address/0x21ec605296510FAe5d0e2b399a36032c7F1fAD3d#code"
+      },
+      "gitCommit": "611309428e62f3361cc307d9af3025e8263a4fdc"
+    }
+  ]
+}

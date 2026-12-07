@@ -1,0 +1,235 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CLI-01 init / keys / doctor / faucet > faucet: local has none (stable error JSON, exit 1) 1`] = `
+{
+  "error": {
+    "code": "NO_FAUCET",
+    "message": "local has no faucet (local chain: anvil funds dev accounts)",
+  },
+  "ok": false,
+}
+`;
+
+exports[`CLI-01 init / keys / doctor / faucet > init creates an encrypted key, saves config, checks the chain, prints no key 1`] = `
+{
+  "data": {
+    "address": "<address>",
+    "balances": {
+      "native": "<n>",
+      "tUSD8": "0",
+    },
+    "chainId": 31337,
+    "chainOk": true,
+    "created": true,
+    "faucetUrl": null,
+    "key": "default",
+    "network": "local",
+  },
+  "ok": true,
+}
+`;
+
+exports[`CLI-01 init / keys / doctor / faucet > keys list / new / export-address never print private keys; remove needs --yes 1`] = `
+{
+  "data": {
+    "address": "<address>",
+    "name": "wallet",
+  },
+  "ok": true,
+}
+`;
+
+exports[`CLI-01 init / keys / doctor / faucet > keys list / new / export-address never print private keys; remove needs --yes 2`] = `
+{
+  "data": [
+    {
+      "address": "<address>",
+      "name": "default",
+    },
+    {
+      "address": "<address>",
+      "name": "wallet",
+    },
+  ],
+  "ok": true,
+}
+`;
+
+exports[`CLI-02 / CLI-03 agent + service > agent register → agentId (default saved), inspect shows checks 1`] = `
+{
+  "data": {
+    "agentId": "<n>",
+    "explorerUrl": null,
+    "txHash": "<bytes32>",
+    "uri": "<local>/v1/evidence/<bytes32>",
+    "uriTxHash": "<bytes32>",
+  },
+  "ok": true,
+}
+`;
+
+exports[`CLI-02 / CLI-03 agent + service > service publish: on-chain service equals the inputs; metadata hash valid 1`] = `
+{
+  "data": {
+    "metadataHash": "<bytes32>",
+    "metadataURI": "<local>/v1/evidence/<bytes32>",
+    "modes": [
+      "direct",
+    ],
+    "priceAtomic": "50000",
+    "serviceId": "<bytes32>",
+    "txHash": "<bytes32>",
+  },
+  "ok": true,
+}
+`;
+
+exports[`CLI-04 / CLI-05 pay, discover, history; error messages > errors: plain sentences with the code in brackets; exit codes 1 / 2 1`] = `
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "unknown network "mars" (aevum-testnet | aevum | local)",
+  },
+  "ok": false,
+}
+`;
+
+exports[`CLI-04 / CLI-05 pay, discover, history; error messages > pay needs a confirmation; with --yes it pays through the relayer 1`] = `
+{
+  "data": {
+    "amountAtomic": "50000",
+    "explorerUrl": null,
+    "finality": "confirmed",
+    "mode": "direct",
+    "paymentId": "<bytes32>",
+    "requestId": "<bytes32>",
+    "txHash": "<bytes32>",
+  },
+  "ok": true,
+}
+`;
+
+exports[`CLI-06 proxy + CLI-04 pay + E2E-02 > chainpe start runs the proxy; unpaid → 402 with the quote 1`] = `
+{
+  "chainpe": {
+    "agentId": "<n>",
+    "amountAtomic": "50000",
+    "modes": [
+      "direct",
+    ],
+    "network": "eip155:31337",
+    "requestEndpoint": "<local>/v1/services/<bytes32>/requests",
+    "serviceId": "<bytes32>",
+    "token": "<address>",
+    "version": 1,
+  },
+}
+`;
+
+exports[`trust show / trust commit > commit --dry-run simulates with the scorer key and sends nothing 1`] = `
+{
+  "data": {
+    "agentId": "<n>",
+    "computedAt": "<time>",
+    "confidence": "<v>",
+    "evidenceRoot": "<bytes32>",
+    "modelVersion": 1,
+    "reason": "dry run",
+    "riskFlags": "<v>",
+    "score": "<v>",
+    "scorer": "<address>",
+    "sent": false,
+    "txHash": null,
+  },
+  "ok": true,
+}
+`;
+
+exports[`trust show / trust commit > commit sends commitScore; the registry holds exactly the API computation; a repeat sends nothing 1`] = `
+{
+  "data": {
+    "agentId": "<n>",
+    "blockNumber": "<n>",
+    "computedAt": "<time>",
+    "confidence": "<v>",
+    "evidenceRoot": "<bytes32>",
+    "explorerUrl": null,
+    "gasUsed": "<v>",
+    "modelVersion": 1,
+    "riskFlags": "<v>",
+    "score": "<v>",
+    "sent": true,
+    "txHash": "<bytes32>",
+  },
+  "ok": true,
+}
+`;
+
+exports[`trust show / trust commit > commit without SCORER_ROLE is refused before sending (NOT_SCORER, exit 1) 1`] = `
+{
+  "error": {
+    "code": "NOT_SCORER",
+    "message": "<address> does not hold SCORER_ROLE on the TrustScoreRegistry; use the scorer key",
+  },
+  "ok": false,
+}
+`;
+
+exports[`trust show / trust commit > show after the commit: in sync and fresh; --onchain works without the API 1`] = `
+{
+  "data": {
+    "agentId": "<n>",
+    "computed": {
+      "band": "<v>",
+      "computedAt": "<time>",
+      "confidence": "<v>",
+      "confidenceBand": "<v>",
+      "evidenceRoot": "<bytes32>",
+      "flags": [
+        "NEW_AGENT",
+      ],
+      "inputBlock": "<v>",
+      "modelVersion": 1,
+      "riskFlagsMask": "<v>",
+      "score": "<v>",
+    },
+    "inSync": true,
+    "onchain": {
+      "committedAt": "<time>",
+      "computedAt": "<time>",
+      "confidence": "<v>",
+      "evidenceRoot": "<bytes32>",
+      "fresh": true,
+      "modelVersion": 1,
+      "riskFlags": "<v>",
+      "score": "<v>",
+    },
+  },
+  "ok": true,
+}
+`;
+
+exports[`trust show / trust commit > show before any commit: computed score from the API, on-chain never committed 1`] = `
+{
+  "data": {
+    "agentId": "<n>",
+    "computed": {
+      "band": "<v>",
+      "computedAt": "<time>",
+      "confidence": "<v>",
+      "confidenceBand": "<v>",
+      "evidenceRoot": "<bytes32>",
+      "flags": [
+        "NEW_AGENT",
+      ],
+      "inputBlock": "<v>",
+      "modelVersion": 1,
+      "riskFlagsMask": "<v>",
+      "score": "<v>",
+    },
+    "inSync": null,
+    "onchain": null,
+  },
+  "ok": true,
+}
+`;

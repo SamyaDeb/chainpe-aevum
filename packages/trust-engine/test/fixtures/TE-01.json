@@ -1,0 +1,198 @@
+{
+ "id": "TE-01",
+ "title": "new agent, no events, no wallet",
+ "specHash": "0x432c6a31c84554f5cd84764beb3f971b25246697eb40086e92bc1be1bcf3e4cf",
+ "config": {
+  "neutralFunders": [
+   "0x33d1000000000000000000000000000000000acc"
+  ],
+  "sharedHostSuffixes": [
+   "vercel.app",
+   "railway.app"
+  ],
+  "chainpeValidators": [
+   "0x00000000000000000000000000000000000c0de1"
+  ]
+ },
+ "subjects": [
+  "1"
+ ],
+ "variants": {
+  "main": {
+   "evalTime": 1796083200,
+   "world": {
+    "agents": [
+     {
+      "agentId": "1",
+      "owner": "0xa000000000000000000000000000000000000001",
+      "wallet": null,
+      "registeredAt": 1796083200,
+      "registeredBlock": 98041600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     }
+    ],
+    "requests": [],
+    "feedback": [],
+    "validations": [],
+    "paymentFailures": [],
+    "transfers": [],
+    "raters": {},
+    "overrides": {}
+   },
+   "expected": {
+    "1": {
+     "agentId": "1",
+     "modelVersion": 1,
+     "evalTime": 1796083200,
+     "score": 43,
+     "confidence": 0,
+     "raw": 42.5,
+     "components": {
+      "S": 0.5,
+      "F": 0.5,
+      "P": 0.5,
+      "H": 0,
+      "D": 0.5,
+      "V": 0.5,
+      "X": 0.5
+     },
+     "riskFlags": [
+      {
+       "code": "NEW_AGENT",
+       "bit": 6,
+       "severity": "info",
+       "related": [],
+       "evidence": {
+        "rule": "NEW_AGENT",
+        "ageDays": 0
+       }
+      },
+      {
+       "code": "UNVERIFIED_WALLET",
+       "bit": 10,
+       "severity": "info",
+       "related": [],
+       "evidence": {
+        "rule": "UNVERIFIED_WALLET"
+       }
+      }
+     ],
+     "riskFlagsMask": 1088,
+     "explanations": {
+      "S": {
+       "value": 0.5,
+       "weight": 0.25,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "F": {
+       "value": 0.5,
+       "weight": 0.2,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "P": {
+       "value": 0.5,
+       "weight": 0.15,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "H": {
+       "value": 0,
+       "weight": 0.15,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "ageDays": 0,
+        "age": 0,
+        "activity": 0,
+        "domainVerified": 0
+       }
+      },
+      "D": {
+       "value": 0.5,
+       "weight": 0.1,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "nEff": 0,
+        "clusters": 0,
+        "jobs": 0,
+        "raw": 0
+       }
+      },
+      "V": {
+       "value": 0.5,
+       "weight": 0.1,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "X": {
+       "value": 0.5,
+       "weight": 0.05,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      }
+     },
+     "confidenceDetail": {
+      "nReq": 0,
+      "nFb": 0,
+      "nVal": 0,
+      "base": 0,
+      "ageFactor": 0.5,
+      "flagFactor": 1
+     },
+     "evidence": [
+      {
+       "kind": "risk_flag",
+       "id": "0x63f0677ff9d6599fdbf3d8e3de93c14187ced71b59728374b3478119703e420f",
+       "weight1e6": 1000000,
+       "contribution1e6": 0
+      },
+      {
+       "kind": "risk_flag",
+       "id": "0xb2ef25c8627a419c28e095d01b3ad692955112a301490843a5b9b5fa0010973d",
+       "weight1e6": 1000000,
+       "contribution1e6": 0
+      }
+     ]
+    }
+   },
+   "outputHash": "0xefda8b7f15ef029fae89c7b20e1ee7459e65306e23bf051dc8233201a8050458"
+  }
+ }
+}

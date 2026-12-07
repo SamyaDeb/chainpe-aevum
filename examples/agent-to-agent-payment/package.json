@@ -1,0 +1,17 @@
+{
+  "name": "@chainpe-aevum/example-agent-to-agent-payment",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Example: a consumer agent that discovers, evaluates trust, pays through a PaymentPolicy session (escrow), verifies, confirms and rates",
+  "scripts": {
+    "start": "tsx src/consumer.ts"
+  },
+  "dependencies": {
+    "@chainpe-aevum/cli": "0.0.0",
+    "@chainpe-aevum/sdk": "0.0.0",
+    "@chainpe-aevum/shared": "0.0.0",
+    "viem": "2.57.12"
+  }
+}

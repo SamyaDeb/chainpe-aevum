@@ -1,0 +1,97 @@
+{
+  "name": "chainpe-trust",
+  "modelVersion": 1,
+  "doc": "docs/TRUST_ENGINE.md (model v1)",
+  "prior": 0.5,
+  "decay": { "halfLifeDays": 45, "disputeHalfLifeDays": 90 },
+  "amountWeight": { "min": 0.5, "span": 0.5, "scale": 100, "logBase": 101 },
+  "kappa": 3,
+  "weights": { "S": 0.25, "F": 0.2, "P": 0.15, "H": 0.15, "D": 0.1, "V": 0.1, "X": 0.05 },
+  "alpha": { "S": 3, "F": 3, "P": 2, "D": 2, "V": 1, "X": 2 },
+  "levelWeight": { "1": 0.6, "2": 1, "3": 1.2, "4": 1 },
+  "service": {
+    "outcome": {
+      "confirmed": 1,
+      "validated": 1,
+      "review_timeout": 0.8,
+      "satisfied": 1,
+      "unsatisfied": 0,
+      "provider_cancel": 0.3,
+      "completion_timeout": 0
+    },
+    "refundPenalty": 0.7,
+    "recentFailure": { "below": 0.5, "days": 7, "factor": 1.5 },
+    "cycleFactor": 0.25
+  },
+  "feedback": {
+    "rater": { "base": 0.25, "span": 0.75, "minScore": 40, "min": 0.25, "max": 1 },
+    "fileUnavailableFactor": 0.5,
+    "pairFactor": { "RECIPROCAL_FEEDBACK": 0, "CIRCULAR_FLOW": 0.25 }
+  },
+  "payment": {
+    "payerFailureCodes": ["INSUFFICIENT_BALANCE", "INSUFFICIENT_ALLOWANCE", "INVALID_SIGNATURE", "PAYER_BLACKLISTED"],
+    "payeeFailureCodes": ["PAYEE_BLACKLISTED"],
+    "excludedCodes": ["RPC_ERROR", "RELAYER_OUT_OF_GAS", "TOKEN_PAUSED"],
+    "frivolousDisputeBelowBps": 2500,
+    "frivolousDisputeX": 0.5
+  },
+  "history": { "ageDays": 180, "activityJobs": 50, "ageWeight": 0.6, "activityWeight": 0.4, "domainBonus": 0.05 },
+  "diversity": { "windowDays": 90, "K": 10 },
+  "validation": {
+    "cv": { "same_cluster": 0, "chainpe": 1, "credible": 0.7, "unknown": 0.3 },
+    "credibleConfidence": 70
+  },
+  "dispute": {
+    "providerLostAboveBps": 5000,
+    "consumerLostBelowBps": 2500,
+    "splitFault": 0.5,
+    "openFault": 0.3
+  },
+  "score": { "mediumPenalty": 5, "mediumMax": 3, "capCritical": 39, "capHigh": 59 },
+  "confidence": { "feedbackFactor": 0.5, "scale": 8, "ageBase": 0.5, "ageDays": 28, "flagFactor": 0.5 },
+  "flags": {
+    "SYBIL_CLUSTER": { "bit": 0, "severity": "high", "minSize": 3, "insideShare": 0.6 },
+    "RECIPROCAL_FEEDBACK": {
+      "bit": 1,
+      "severity": "medium",
+      "minValue": 80,
+      "withinDays": 7,
+      "mutualShare": 0.5,
+      "jobsWindowDays": 30
+    },
+    "CIRCULAR_FLOW": {
+      "bit": 2,
+      "severity": "medium",
+      "minLength": 2,
+      "maxLength": 4,
+      "windowHours": 24,
+      "amountTolerance": 0.1,
+      "maxExpansions": 100000
+    },
+    "COLLUSION_RING": {
+      "bit": 3,
+      "severity": "critical",
+      "minSize": 3,
+      "minDensity": 0.6,
+      "minInternalExternalRatio": 4,
+      "windowDays": 30
+    },
+    "HIGH_FAILURE_RATE": { "bit": 4, "severity": "high", "minFailures": 3, "windowDays": 7, "minRatio": 0.4 },
+    "DISPUTE_SPIKE": { "bit": 5, "severity": "high", "minLost": 2, "windowDays": 30 },
+    "NEW_AGENT": { "bit": 6, "severity": "info", "underDays": 7 },
+    "LOW_DIVERSITY": { "bit": 7, "severity": "info", "maxNeff": 2, "minJobs": 5 },
+    "WASH_PATTERN": { "bit": 8, "severity": "high", "minJobs": 10, "windowHours": 24, "maxConfirmSeconds": 60 },
+    "ENDPOINT_DOWN": { "bit": 9, "severity": "medium", "minAvailability": 0.8 },
+    "UNVERIFIED_WALLET": { "bit": 10, "severity": "info" },
+    "FEEDBACK_BURST": { "bit": 11, "severity": "medium", "minCount": 6, "windowHours": 1, "maxClientConfidence": 20 }
+  },
+  "flagExpiryDays": { "default": 14, "RECIPROCAL_FEEDBACK": 30, "CIRCULAR_FLOW": 30 },
+  "clustering": {
+    "commonFunderWithinHours": 72,
+    "fundedBeforeFirstActionHours": 1,
+    "registeredWithinMinutes": 10,
+    "strongConfidence": 1,
+    "weakConfidence": 0.6
+  },
+  "anomaly": { "baselineDays": 14, "minZ": 4, "minItems": 6 }
+}

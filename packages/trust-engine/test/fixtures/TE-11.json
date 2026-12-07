@@ -1,0 +1,268 @@
+{
+ "id": "TE-11",
+ "title": "validator in the provider's cluster gives 100",
+ "specHash": "0x432c6a31c84554f5cd84764beb3f971b25246697eb40086e92bc1be1bcf3e4cf",
+ "config": {
+  "neutralFunders": [
+   "0x33d1000000000000000000000000000000000acc"
+  ],
+  "sharedHostSuffixes": [
+   "vercel.app",
+   "railway.app"
+  ],
+  "chainpeValidators": [
+   "0x00000000000000000000000000000000000c0de1"
+  ]
+ },
+ "subjects": [
+  "1"
+ ],
+ "variants": {
+  "main": {
+   "evalTime": 1796083200,
+   "world": {
+    "agents": [
+     {
+      "agentId": "1",
+      "owner": "0xa000000000000000000000000000000000000001",
+      "wallet": "0xb000000000000000000000000000000000000001",
+      "registeredAt": 1793491200,
+      "registeredBlock": 96745600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     },
+     {
+      "agentId": "2",
+      "owner": "0xa000000000000000000000000000000000000002",
+      "wallet": "0xb000000000000000000000000000000000000002",
+      "registeredAt": 1793491200,
+      "registeredBlock": 96745600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     },
+     {
+      "agentId": "3",
+      "owner": "0xa000000000000000000000000000000000000001",
+      "wallet": "0xb000000000000000000000000000000000000003",
+      "registeredAt": 1793491200,
+      "registeredBlock": 96745600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     }
+    ],
+    "requests": [
+     {
+      "requestId": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+      "paymentId": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+      "block": 97912000,
+      "logIndex": 3,
+      "provider": "1",
+      "consumer": "2",
+      "payer": "0xb000000000000000000000000000000000000002",
+      "mode": "escrow",
+      "outcome": "confirmed",
+      "payerShareBps": null,
+      "amountAtomic": "500000",
+      "refundedAtomic": "0",
+      "evidenceLevel": 2,
+      "paidAt": 1795823400,
+      "terminalAt": 1795824000,
+      "confirmedAt": 1795823700,
+      "priceAtomic": "500000",
+      "disputeOpened": false,
+      "disputeOpen": false
+     }
+    ],
+    "feedback": [],
+    "validations": [
+     {
+      "requestHash": "0x3cdd143e062edb90babeb2f07453843836876ce5ca86e159dae2568d844e6d10",
+      "agentId": "1",
+      "validator": "0xb000000000000000000000000000000000000003",
+      "response": 100,
+      "time": 1795823940,
+      "block": 97911970,
+      "logIndex": 4
+     }
+    ],
+    "paymentFailures": [],
+    "transfers": [],
+    "raters": {},
+    "overrides": {}
+   },
+   "expected": {
+    "1": {
+     "agentId": "1",
+     "modelVersion": 1,
+     "evalTime": 1796083200,
+     "score": 52,
+     "confidence": 8,
+     "raw": 52.472853,
+     "components": {
+      "S": 0.592712,
+      "F": 0.5,
+      "P": 0.627268,
+      "H": 0.449298,
+      "D": 0.333333,
+      "V": 0.5,
+      "X": 0.634647
+     },
+     "riskFlags": [],
+     "riskFlagsMask": 0,
+     "explanations": {
+      "S": {
+       "value": 0.592712,
+       "weight": 0.25,
+       "n": 1,
+       "effectiveWeight": 0.682895,
+       "top": [
+        {
+         "kind": "service_request",
+         "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+         "weight": 0.682895,
+         "x": 1,
+         "contribution": 2.317792
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 1
+       }
+      },
+      "F": {
+       "value": 0.5,
+       "weight": 0.2,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "P": {
+       "value": 0.627268,
+       "weight": 0.15,
+       "n": 1,
+       "effectiveWeight": 0.682895,
+       "top": [
+        {
+         "kind": "payment",
+         "id": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+         "weight": 0.682895,
+         "x": 1,
+         "contribution": 1.909024
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 1
+       }
+      },
+      "H": {
+       "value": 0.449298,
+       "weight": 0.15,
+       "n": 1,
+       "effectiveWeight": 0.682895,
+       "top": [],
+       "detail": {
+        "ageDays": 30,
+        "age": 0.660573,
+        "activity": 0.132385,
+        "domainVerified": 0
+       }
+      },
+      "D": {
+       "value": 0.333333,
+       "weight": 0.1,
+       "n": 1,
+       "effectiveWeight": 0.884157,
+       "top": [],
+       "detail": {
+        "nEff": 1,
+        "clusters": 1,
+        "jobs": 1,
+        "raw": 0
+       }
+      },
+      "V": {
+       "value": 0.5,
+       "weight": 0.1,
+       "n": 1,
+       "effectiveWeight": 0,
+       "top": [
+        {
+         "kind": "validation",
+         "id": "0x3cdd143e062edb90babeb2f07453843836876ce5ca86e159dae2568d844e6d10",
+         "weight": 0,
+         "x": 1,
+         "contribution": 0
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "X": {
+       "value": 0.634647,
+       "weight": 0.05,
+       "n": 1,
+       "effectiveWeight": 0.737079,
+       "top": [
+        {
+         "kind": "service_request",
+         "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+         "weight": 0.737079,
+         "x": 1,
+         "contribution": 0.673235
+        }
+       ],
+       "detail": {
+        "positive": 1,
+        "negative": 0,
+        "mean": 1
+       }
+      }
+     },
+     "confidenceDetail": {
+      "nReq": 0.682895,
+      "nFb": 0,
+      "nVal": 0,
+      "base": 0.08182,
+      "ageFactor": 1,
+      "flagFactor": 1
+     },
+     "evidence": [
+      {
+       "kind": "service_request",
+       "id": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+       "weight1e6": 682895,
+       "contribution1e6": 2991027
+      },
+      {
+       "kind": "validation",
+       "id": "0x3cdd143e062edb90babeb2f07453843836876ce5ca86e159dae2568d844e6d10",
+       "weight1e6": 0,
+       "contribution1e6": 0
+      },
+      {
+       "kind": "payment",
+       "id": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+       "weight1e6": 682895,
+       "contribution1e6": 1909024
+      }
+     ]
+    }
+   },
+   "outputHash": "0xdb59177e41fb823a5c0c18fd74242aa79486db6dde327fbf0be7ad59a78042b9"
+  }
+ }
+}

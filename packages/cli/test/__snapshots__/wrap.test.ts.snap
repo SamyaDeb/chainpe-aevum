@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`wrap --dry-run > prints the plan and what is missing; creates, signs, asks and saves nothing 1`] = `
+"Dry run on QDay Aevum Testnet: nothing was created, signed or sent. This is what would happen:
+1. create the key "default" (encrypted, stays here)
+2. sign in to the ChainPe API at https://api.test/v1 (free)
+3. register the agent "example-com" (2 transactions)
+4. publish "example-com": [your --price] per call, category [your --category], at [your --public-url]
+5. start the payment proxy on 127.0.0.1:4402 in front of https://example.com/
+IMPORTANT: [your --public-url] must lead to the proxy on port 4402 of this computer (a tunnel, or your web server). If it does not, nobody can buy.
+Still needed: --price, --public-url, --category (you are asked when you run it)."
+`;

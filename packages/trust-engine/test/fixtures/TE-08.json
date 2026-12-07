@@ -1,0 +1,206 @@
+{
+ "id": "TE-08",
+ "title": "feedback without eligibility",
+ "specHash": "0x432c6a31c84554f5cd84764beb3f971b25246697eb40086e92bc1be1bcf3e4cf",
+ "config": {
+  "neutralFunders": [
+   "0x33d1000000000000000000000000000000000acc"
+  ],
+  "sharedHostSuffixes": [
+   "vercel.app",
+   "railway.app"
+  ],
+  "chainpeValidators": [
+   "0x00000000000000000000000000000000000c0de1"
+  ]
+ },
+ "subjects": [
+  "1"
+ ],
+ "variants": {
+  "main": {
+   "evalTime": 1796083200,
+   "world": {
+    "agents": [
+     {
+      "agentId": "1",
+      "owner": "0xa000000000000000000000000000000000000001",
+      "wallet": "0xb000000000000000000000000000000000000001",
+      "registeredAt": 1793491200,
+      "registeredBlock": 96745600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     },
+     {
+      "agentId": "2",
+      "owner": "0xa000000000000000000000000000000000000002",
+      "wallet": "0xb000000000000000000000000000000000000002",
+      "registeredAt": 1793491200,
+      "registeredBlock": 96745600,
+      "domainVerified": false,
+      "endpointHosts": [],
+      "availability24h": null
+     }
+    ],
+    "requests": [],
+    "feedback": [
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 1,
+      "value": 100,
+      "requestId": "0x15f73e96a14f6ad6489719a804ea54584ed12ab6680c66ec9f62715291c7cfdc",
+      "block": 97998400,
+      "logIndex": 2,
+      "time": 1795996800,
+      "counted": false,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 0
+     },
+     {
+      "agentId": "1",
+      "client": "0xb000000000000000000000000000000000000002",
+      "clientAgentId": "2",
+      "feedbackIndex": 2,
+      "value": 100,
+      "requestId": null,
+      "block": 98020000,
+      "logIndex": 3,
+      "time": 1796040000,
+      "counted": false,
+      "revoked": false,
+      "fileOk": true,
+      "evidenceLevel": 0
+     }
+    ],
+    "validations": [],
+    "paymentFailures": [],
+    "transfers": [],
+    "raters": {},
+    "overrides": {}
+   },
+   "expected": {
+    "1": {
+     "agentId": "1",
+     "modelVersion": 1,
+     "evalTime": 1796083200,
+     "score": 48,
+     "confidence": 0,
+     "raw": 48.445158,
+     "components": {
+      "S": 0.5,
+      "F": 0.5,
+      "P": 0.5,
+      "H": 0.396344,
+      "D": 0.5,
+      "V": 0.5,
+      "X": 0.5
+     },
+     "riskFlags": [],
+     "riskFlagsMask": 0,
+     "explanations": {
+      "S": {
+       "value": 0.5,
+       "weight": 0.25,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "F": {
+       "value": 0.5,
+       "weight": 0.2,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "P": {
+       "value": 0.5,
+       "weight": 0.15,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "H": {
+       "value": 0.396344,
+       "weight": 0.15,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "ageDays": 30,
+        "age": 0.660573,
+        "activity": 0,
+        "domainVerified": 0
+       }
+      },
+      "D": {
+       "value": 0.5,
+       "weight": 0.1,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "nEff": 0,
+        "clusters": 0,
+        "jobs": 0,
+        "raw": 0
+       }
+      },
+      "V": {
+       "value": 0.5,
+       "weight": 0.1,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      },
+      "X": {
+       "value": 0.5,
+       "weight": 0.05,
+       "n": 0,
+       "effectiveWeight": 0,
+       "top": [],
+       "detail": {
+        "positive": 0,
+        "negative": 0,
+        "mean": 0.5
+       }
+      }
+     },
+     "confidenceDetail": {
+      "nReq": 0,
+      "nFb": 0,
+      "nVal": 0,
+      "base": 0,
+      "ageFactor": 1,
+      "flagFactor": 1
+     },
+     "evidence": []
+    }
+   },
+   "outputHash": "0xdc4d345d930522051296b1b9f2957079de0a7b95f0a10aa9eab35adbb7d89db5"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+  "description": "Pinned upstream ERC-8004 reference registries vendored unmodified into contracts/src/vendor/erc8004/. Checked by scripts/check-erc8004-vendor.ts; --upstream re-fetches the commit from GitHub and compares bytes.",
+  "repo": "https://github.com/erc-8004/erc-8004-contracts",
+  "commit": "b9e466c250744a7e06b13dff9d3c2844ed64f825",
+  "lastContractsChange": "27caef926f8529491256da5b86804cf827d44b93",
+  "licence": "SPDX-License-Identifier: MIT in every vendored file; upstream README says \"CC0 - Public Domain\"; no LICENSE file at this commit",
+  "files": [
+    {
+      "path": "contracts/src/vendor/erc8004/IdentityRegistryUpgradeable.sol",
+      "upstreamPath": "contracts/IdentityRegistryUpgradeable.sol",
+      "sha256": "18c8ca8c88493b46e54d000c96eaf7470d1f9dbfe55493fd7fa923bae543ff75"
+    },
+    {
+      "path": "contracts/src/vendor/erc8004/ReputationRegistryUpgradeable.sol",
+      "upstreamPath": "contracts/ReputationRegistryUpgradeable.sol",
+      "sha256": "9063eba192391c3e6959edcad452184f07a6c1b3975391e7c4d77dbf1eaabf09"
+    },
+    {
+      "path": "contracts/src/vendor/erc8004/ValidationRegistryUpgradeable.sol",
+      "upstreamPath": "contracts/ValidationRegistryUpgradeable.sol",
+      "sha256": "26b1ebb8718abfeba1f12d51201f2adcf6c02f5bde79902532bd2d8fc3657882"
+    },
+    {
+      "path": "contracts/src/vendor/erc8004/HardhatMinimalUUPS.sol",
+      "upstreamPath": "contracts/HardhatMinimalUUPS.sol",
+      "sha256": "9d3b152b88733e61f40ae2de775f7448001b73d9165f23ee8bbe5dd88cd042aa"
+    },
+    {
+      "path": "contracts/src/vendor/erc8004/ERC1967Proxy.sol",
+      "upstreamPath": "contracts/ERC1967Proxy.sol",
+      "sha256": "d70ae5779f17b5a0b42eea535227f4004072ccc35b4d0b4ffe7c0ed5502a25c5"
+    }
+  ]
+}

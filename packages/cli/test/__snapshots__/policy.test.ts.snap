@@ -1,0 +1,73 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CLI-07 policy > policy deposit (EIP-3009, one tx) → vault balance 1`] = `
+{
+  "data": {
+    "amountAtomic": "2000000",
+    "balanceAtomic": "2000000",
+    "explorerUrl": null,
+    "txHash": "<bytes32>",
+  },
+  "ok": true,
+}
+`;
+
+exports[`CLI-07 policy > policy session create --preset standard: key generated + stored here, on-chain session = the preset, feedback gas sent 1`] = `
+{
+  "data": {
+    "agentId": "<n>",
+    "config": {
+      "agentId": "<n>",
+      "approvalBelowConfidence": "40",
+      "approvalBelowScore": "60",
+      "approvalThreshold": "340282366920938463463374607431768211455",
+      "blockedRiskFlags": "265",
+      "categoryAllowlistOnly": false,
+      "dailyCap": "1000000",
+      "escrowOnly": false,
+      "expiry": "<n>",
+      "fullTrustScore": "80",
+      "maxPerTx": "1000000",
+      "maxScoreAge": "86400",
+      "minConfidence": "0",
+      "minTrustScore": "40",
+      "recipientAllowlistOnly": false,
+      "reducedMaxPerTx": "500000",
+      "totalCap": "5000000",
+      "validAfter": "0",
+    },
+    "feedbackGas": "0.05",
+    "feedbackGasTx": "<bytes32>",
+    "keyName": "session-<id>",
+    "preset": "standard",
+    "sessionKey": "<address>",
+    "txHash": "<bytes32>",
+    "txs": [
+      "<bytes32>",
+    ],
+  },
+  "ok": true,
+}
+`;
+
+exports[`CLI-07 policy > revoke is effective in the next block (SessionInactive); freeze / unfreeze; refunds claim with nothing to claim 1`] = `
+{
+  "data": {
+    "sessionKey": "<address>",
+    "txHash": "<bytes32>",
+  },
+  "ok": true,
+}
+`;
+
+exports[`CLI-07 policy > §6 approval needed: pay --via-policy stops with the sentence and the intent id; policy approve signs; the relayer pays 1`] = `
+{
+  "data": {
+    "amountAtomic": "500000",
+    "intentId": "<uuid>",
+    "payeeAgentId": "1",
+    "status": "signed",
+  },
+  "ok": true,
+}
+`;

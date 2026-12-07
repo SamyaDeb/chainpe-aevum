@@ -1,0 +1,26 @@
+# Markdown is hand-formatted
+*.md
+docs/
+node_modules/
+package-lock.json
+contracts/lib/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+coverage/
+dist/
+dist-npm/
+packages/shared/abi/
+packages/shared/test/vectors.json
+packages/shared/test/policy-vectors.json
+packages/trust-engine/test/fixtures/
+packages/trust-engine/test/merkle-vectors.json
+# drizzle-kit generates these; reformatting them makes the next `generate` diff noisy
+packages/db/drizzle/meta/
+# dashboard build/test output
+apps/dashboard/dist-mock/
+apps/dashboard/test-results/
+apps/dashboard/playwright-report/
+apps/dashboard/dist-stack/
+apps/dashboard/dist-e2e/
+apps/dashboard/playwright-report-stack/

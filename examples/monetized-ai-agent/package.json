@@ -1,0 +1,20 @@
+{
+  "name": "@chainpe-aevum/example-monetized-ai-agent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Example: an existing HTTP research agent monetized with chainpe start (402 proxy, escrow, evidence)",
+  "scripts": {
+    "agent": "tsx src/agent.ts",
+    "setup": "tsx src/setup.ts",
+    "start": "tsx src/start.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@chainpe-aevum/cli": "0.0.0",
+    "@chainpe-aevum/sdk": "0.0.0",
+    "@chainpe-aevum/shared": "0.0.0",
+    "viem": "2.57.12"
+  }
+}
