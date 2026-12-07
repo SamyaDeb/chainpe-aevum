@@ -1,0 +1,26 @@
+{
+  "name": "@chainpe-aevum/sdk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "TypeScript SDK",
+  "dependencies": {
+    "@chainpe-aevum/shared": "0.0.0",
+    "viem": "2.57.12"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "express": "5.3.0",
+    "@chainpe-aevum/devkit": "0.0.0",
+    "@chainpe-aevum/indexer": "0.0.0",
+    "@chainpe-aevum/api": "0.0.0",
+    "@chainpe-aevum/relayer": "0.0.0",
+    "@chainpe-aevum/trust-scoring": "0.0.0",
+    "@chainpe-aevum/trust-engine": "0.0.0"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./provider": "./src/provider.ts"
+  }
+}
