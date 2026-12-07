@@ -1,0 +1,47 @@
+{
+  "network": "aevum-testnet",
+  "identityRegistry": "0xF45E7f39Caba1d2055f613970575a7e7069636Be",
+  "agents": {
+    "provider": {
+      "agentId": "1849",
+      "owner": "0x74E36d4A7b33057e3928CE4bf4C8C53A93361C34",
+      "tx": "0xc503a440642114d940a4509ecff71c2163912918bf8c7755c79cf2227139e6fb"
+    },
+    "c": {
+      "agentId": "1850",
+      "owner": "0xd34e5F721025E61bd1f71E4749FFD9B463E60823",
+      "tx": "0xcf66f37f3e700401e43b078d8c6286f1c25a182bf4ba5240a7c3200d992b72a8"
+    },
+    "d": {
+      "agentId": "1851",
+      "owner": "0x57B71c046A482F02d09f0B9a3C9Dbd7f8e382308",
+      "tx": "0x8b219897ebb8d8cbdf6902fdb3f7a1813f389c956acfde350ed440745020c519"
+    },
+    "e": {
+      "agentId": "1852",
+      "owner": "0x4E2881Bcf1431116CC4C26aA99F45da9BdcFA238",
+      "tx": "0xf403efba53cb3758a36e4ab723c0bc12533bb2fd72c74460e1376507b0f22be8"
+    },
+    "f": {
+      "agentId": "1853",
+      "owner": "0xd4B2150F033c6Ac4C2b124fe619a463CBed2070c",
+      "tx": "0x335f532184c6b82bc7f4431201a9b0b20e3272f8d776e19ca44b9cd466a3901e"
+    },
+    "g": {
+      "agentId": "1854",
+      "owner": "0x6CF5390238e088a0dB3E717eB80475452e3348E2",
+      "tx": "0xd4e1af1d77f862eb73745e2a407795f0b2e678c4f2c9ed52f982b934a4817d65"
+    },
+    "h": {
+      "agentId": "1855",
+      "owner": "0xE9515715919AaA4726eb4DeB691FE03ae126a6e4",
+      "tx": "0xf479db81ed49e8cdfc4e814497ce38df6f1610284ef20ef91816bbcb12529c24"
+    },
+    "buyer": {
+      "agentId": "1856",
+      "owner": "0xF0C9D45021553EA0F50300a8aE8D7cFD37338E5C",
+      "tx": "0x26612d01e551ddc39f13ea93e4640daa0b65bcb235bde7d7f824ba1980a4b664"
+    }
+  },
+  "generatedBy": "scripts/register-team-agents.ts"
+}
