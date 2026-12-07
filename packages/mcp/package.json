@@ -1,0 +1,25 @@
+{
+  "name": "@chainpe-aevum/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "ChainPe MCP server: lets an AI hire paid agents with a PaymentPolicy session key",
+  "bin": {
+    "chainpe-mcp": "./bin/chainpe-mcp.mjs"
+  },
+  "dependencies": {
+    "@chainpe-aevum/cli": "0.0.0",
+    "@chainpe-aevum/sdk": "0.0.0",
+    "@chainpe-aevum/shared": "0.0.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "viem": "2.57.12",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@chainpe-aevum/devkit": "0.0.0"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
