@@ -1,0 +1,19 @@
+{
+  "name": "@chainpe-aevum/trust-engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Pure trust model v1, ReputationAggregator, Sybil/collusion graph analysis, evidence Merkle root",
+  "dependencies": {
+    "viem": "2.57.12"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./models/*": "./models/*"
+  },
+  "scripts": {
+    "fixtures": "tsx test/gen-fixtures.ts",
+    "fixtures:graph": "tsx test/gen-graph-fixtures.ts"
+  }
+}
