@@ -1,0 +1,26 @@
+{
+  "name": "@chainpe-aevum/concierge",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Public no-wallet Concierge: an AI hires paid agents under a PaymentPolicy session",
+  "scripts": {
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "@chainpe-aevum/mcp": "0.0.0",
+    "@chainpe-aevum/sdk": "0.0.0",
+    "@chainpe-aevum/shared": "0.0.0",
+    "express": "5.3.0",
+    "viem": "2.57.12",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}
