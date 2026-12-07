@@ -1,0 +1,29 @@
+{
+  "name": "@chainpe-aevum/indexer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Aevum log indexer",
+  "dependencies": {
+    "@chainpe-aevum/db": "0.0.0",
+    "@chainpe-aevum/shared": "0.0.0",
+    "@chainpe-aevum/trust-engine": "0.0.0",
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1",
+    "viem": "2.57.12",
+    "zod": "4.6.7"
+  },
+  "scripts": {
+    "start": "tsx src/main.ts start",
+    "backfill": "tsx src/main.ts backfill",
+    "rebuild": "tsx src/main.ts rebuild",
+    "workers": "tsx src/main.ts workers"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@chainpe-aevum/devkit": "0.0.0"
+  }
+}
