@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+# npm run pack:npm
+dist-npm/
+# dashboard mock build + Playwright output
+dist-mock/
+dist-stack/
+dist-e2e/
+playwright-report-stack/
+test-results/
+playwright-report/
+build/
+.next/
+coverage/
+*.tsbuildinfo
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+contracts/lib/
+
+# Secrets: every .env variant and key material; keep only *.example templates
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.key
+*.pem
+keystore/
+keys/
+*.secret.json
+.chainpe-aevum/
+
+# Local state
+# local dev chain deployment (npm run dev:chain): addresses change on every run
+contracts/deployments/local.json
+*.sqlite
+*.sqlite-journal
+*.doctor.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs and reports
+*.log
+reports/
+npm-debug.log*
+
+# local stack env file (npm run stack:local)
+.chainpe-local.env
+
+# served-once stores of @chainpe-aevum/sdk/provider
+.chainpe/
