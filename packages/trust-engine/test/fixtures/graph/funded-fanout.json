@@ -1,0 +1,1114 @@
+{
+ "id": "funded-fanout",
+ "title": "Funded fan-out of 5 wallets: one weak-signal cluster, SYBIL_CLUSTER on every member",
+ "specHash": "0x432c6a31c84554f5cd84764beb3f971b25246697eb40086e92bc1be1bcf3e4cf",
+ "config": {
+  "neutralFunders": [
+   "0x33d1000000000000000000000000000000000acc"
+  ],
+  "sharedHostSuffixes": [
+   "vercel.app",
+   "railway.app"
+  ],
+  "chainpeValidators": [
+   "0x00000000000000000000000000000000000c0de1"
+  ]
+ },
+ "evalTime": 1796083200,
+ "world": {
+  "agents": [
+   {
+    "agentId": "2",
+    "owner": "0xa000000000000000000000000000000000000002",
+    "wallet": "0xb000000000000000000000000000000000000002",
+    "registeredAt": 1795219200,
+    "registeredBlock": 97609600,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "3",
+    "owner": "0xa000000000000000000000000000000000000003",
+    "wallet": "0xb000000000000000000000000000000000000003",
+    "registeredAt": 1795219260,
+    "registeredBlock": 97609630,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "4",
+    "owner": "0xa000000000000000000000000000000000000004",
+    "wallet": "0xb000000000000000000000000000000000000004",
+    "registeredAt": 1795219320,
+    "registeredBlock": 97609660,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "5",
+    "owner": "0xa000000000000000000000000000000000000005",
+    "wallet": "0xb000000000000000000000000000000000000005",
+    "registeredAt": 1795219380,
+    "registeredBlock": 97609690,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "6",
+    "owner": "0xa000000000000000000000000000000000000006",
+    "wallet": "0xb000000000000000000000000000000000000006",
+    "registeredAt": 1795219440,
+    "registeredBlock": 97609720,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "7",
+    "owner": "0xa000000000000000000000000000000000000007",
+    "wallet": "0xb000000000000000000000000000000000000007",
+    "registeredAt": 1793491200,
+    "registeredBlock": 96745600,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   }
+  ],
+  "requests": [
+   {
+    "requestId": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+    "paymentId": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+    "block": 97670080,
+    "logIndex": 12,
+    "provider": "2",
+    "consumer": "3",
+    "payer": "0xb000000000000000000000000000000000000003",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795339560,
+    "terminalAt": 1795340160,
+    "confirmedAt": 1795339860,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+    "paymentId": "0x759d87e3bcc57292635ae57d514719f58456ea28ac8d9dfb4e69a405a5c01414",
+    "block": 97687360,
+    "logIndex": 13,
+    "provider": "2",
+    "consumer": "4",
+    "payer": "0xb000000000000000000000000000000000000004",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795374120,
+    "terminalAt": 1795374720,
+    "confirmedAt": 1795374420,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x60afb8d6e04b7f90556c4969210ef9f814bdcd1ad838464d09997e363cb7f213",
+    "paymentId": "0x64d7cd96676e6fbed965aea8d9636c2d2d9e8077715850784855cb4da42df8b8",
+    "block": 97704640,
+    "logIndex": 14,
+    "provider": "3",
+    "consumer": "4",
+    "payer": "0xb000000000000000000000000000000000000004",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795408680,
+    "terminalAt": 1795409280,
+    "confirmedAt": 1795408980,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x1adb7bc0a66d78024d45f816d4fd1b55f279d4b7de418e8cd85206d517dd32b2",
+    "paymentId": "0x28ab85203f770309015d67de58caac39db7e68f02f2c6642dfdc1000eee93f40",
+    "block": 97721920,
+    "logIndex": 15,
+    "provider": "2",
+    "consumer": "5",
+    "payer": "0xb000000000000000000000000000000000000005",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795443240,
+    "terminalAt": 1795443840,
+    "confirmedAt": 1795443540,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0xc0374dd1d09e875a577f87e74d9a7638b02eb791eabfdc4e3faa8bee15e8bef0",
+    "paymentId": "0xb2a9dd4014184b42ed06c36a440feeb047b5d08a335b2cc7e076d3645ea13b4d",
+    "block": 97739200,
+    "logIndex": 16,
+    "provider": "3",
+    "consumer": "5",
+    "payer": "0xb000000000000000000000000000000000000005",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795477800,
+    "terminalAt": 1795478400,
+    "confirmedAt": 1795478100,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x7f26a081f1d229f901ee4a3e900d5de3fd07c43f5b9ec45ca402a841b555d2c9",
+    "paymentId": "0x8136b6abd07af22dae4705568200283989daa62adbd82d3b12b70ab52748aef1",
+    "block": 97756480,
+    "logIndex": 17,
+    "provider": "4",
+    "consumer": "5",
+    "payer": "0xb000000000000000000000000000000000000005",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795512360,
+    "terminalAt": 1795512960,
+    "confirmedAt": 1795512660,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0xa445dccd49b4af65d10b28f59462a5b051f841c1d0a59b432b0c6bee8c9f01ee",
+    "paymentId": "0x157bbe185b40baa4df940107de6499fe5c2ac6ef1a351e1cdae09e5e984960f1",
+    "block": 97773760,
+    "logIndex": 18,
+    "provider": "2",
+    "consumer": "6",
+    "payer": "0xb000000000000000000000000000000000000006",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795546920,
+    "terminalAt": 1795547520,
+    "confirmedAt": 1795547220,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0xf8d92a7004fa43954b8013430dca6053fa79275e14130b42f37f38e041fa1264",
+    "paymentId": "0x3fb83ef429d584d8ead3d32858b5663d127568aba41d2898f388af6f5b385bbd",
+    "block": 97791040,
+    "logIndex": 19,
+    "provider": "3",
+    "consumer": "6",
+    "payer": "0xb000000000000000000000000000000000000006",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795581480,
+    "terminalAt": 1795582080,
+    "confirmedAt": 1795581780,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x1a01d66c9a8e3310576f891f866fba5e98442f2180ca3ffff27f00a954aea614",
+    "paymentId": "0x836f8c5ebfc2d987c700c74d68e1b9d6674fb3ae17a0ad84ef17bfe583484a71",
+    "block": 97808320,
+    "logIndex": 20,
+    "provider": "4",
+    "consumer": "6",
+    "payer": "0xb000000000000000000000000000000000000006",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795616040,
+    "terminalAt": 1795616640,
+    "confirmedAt": 1795616340,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x9e4f425129ba715e4773874bed121d8d42a8a6640966d6d0ddca16da7d709317",
+    "paymentId": "0x9fdbf80b91e7aa1e4cd8db08d8251b9c99068bb321b037cae7208531baf42304",
+    "block": 97825600,
+    "logIndex": 21,
+    "provider": "5",
+    "consumer": "6",
+    "payer": "0xb000000000000000000000000000000000000006",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795650600,
+    "terminalAt": 1795651200,
+    "confirmedAt": 1795650900,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x6678b63d3b87d4e311484933a37f4a23b1f12f974779429952e17a929c85af2d",
+    "paymentId": "0x4d28891a97604e17aa4fc9458286c2b0eeab0a8e5dcefd32dcf8a7e5d8cbf8ab",
+    "block": 98020000,
+    "logIndex": 22,
+    "provider": "2",
+    "consumer": "7",
+    "payer": "0xb000000000000000000000000000000000000007",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1796039400,
+    "terminalAt": 1796040000,
+    "confirmedAt": 1796039700,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   }
+  ],
+  "feedback": [],
+  "validations": [],
+  "paymentFailures": [],
+  "transfers": [
+   {
+    "from": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "to": "0xa000000000000000000000000000000000000002",
+    "time": 1795215600,
+    "block": 97607800,
+    "logIndex": 1,
+    "token": "native"
+   },
+   {
+    "from": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "to": "0xa000000000000000000000000000000000000003",
+    "time": 1795215900,
+    "block": 97607950,
+    "logIndex": 3,
+    "token": "native"
+   },
+   {
+    "from": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "to": "0xa000000000000000000000000000000000000004",
+    "time": 1795216200,
+    "block": 97608100,
+    "logIndex": 5,
+    "token": "native"
+   },
+   {
+    "from": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "to": "0xa000000000000000000000000000000000000005",
+    "time": 1795216500,
+    "block": 97608250,
+    "logIndex": 7,
+    "token": "native"
+   },
+   {
+    "from": "0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "to": "0xa000000000000000000000000000000000000006",
+    "time": 1795216800,
+    "block": 97608400,
+    "logIndex": 9,
+    "token": "native"
+   },
+   {
+    "from": "0xdddddddddddddddddddddddddddddddddddddddd",
+    "to": "0xa000000000000000000000000000000000000007",
+    "time": 1792627200,
+    "block": 96313600,
+    "logIndex": 11,
+    "token": "native"
+   }
+  ],
+  "raters": {},
+  "overrides": {}
+ },
+ "expected": {
+  "clusters": {
+   "c:2": {
+    "members": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "confidence": 0.6,
+    "signals": [
+     {
+      "pair": [
+       "2",
+       "3"
+      ],
+      "signals": [
+       "common_funder",
+       "registered_together"
+      ]
+     },
+     {
+      "pair": [
+       "2",
+       "4"
+      ],
+      "signals": [
+       "common_funder",
+       "registered_together"
+      ]
+     },
+     {
+      "pair": [
+       "2",
+       "5"
+      ],
+      "signals": [
+       "common_funder",
+       "registered_together"
+      ]
+     },
+     {
+      "pair": [
+       "2",
+       "6"
+      ],
+      "signals": [
+       "common_funder",
+       "registered_together"
+      ]
+     },
+     {
+      "pair": [
+       "3",
+       "4"
+      ],
+      "signals": [
+       "common_funder",
+       "registered_together"
+      ]
+     },
+     {
+      "pair": [
+       "3",
+       "5"
+      ],
+      "signals": [
+       "common_funder",
+       "registered_together"
+      ]
+     },
+     {
+      "pair": [
+       "3",
+       "6"
+      ],
+      "signals": [
+       "common_funder",
+       "registered_together"
+      ]
+     },
+     {
+      "pair": [
+       "4",
+       "5"
+      ],
+      "signals": [
+       "common_funder",
+       "registered_together"
+      ]
+     },
+     {
+      "pair": [
+       "4",
+       "6"
+      ],
+      "signals": [
+       "common_funder",
+       "registered_together"
+      ]
+     },
+     {
+      "pair": [
+       "5",
+       "6"
+      ],
+      "signals": [
+       "common_funder",
+       "registered_together"
+      ]
+     }
+    ]
+   }
+  },
+  "graphFlags": {
+   "2": [
+    {
+     "code": "SYBIL_CLUSTER",
+     "related": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "evidence": {
+      "key": "c:2",
+      "rule": "SYBIL_CLUSTER",
+      "clusterId": "c:2",
+      "size": 5,
+      "insideShare": 0.7819,
+      "signals": [
+       {
+        "pair": [
+         "2",
+         "3"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "4"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "4"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "4",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "4",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "5",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "3": [
+    {
+     "code": "SYBIL_CLUSTER",
+     "related": [
+      "2",
+      "4",
+      "5",
+      "6"
+     ],
+     "evidence": {
+      "key": "c:2",
+      "rule": "SYBIL_CLUSTER",
+      "clusterId": "c:2",
+      "size": 5,
+      "insideShare": 1,
+      "signals": [
+       {
+        "pair": [
+         "2",
+         "3"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "4"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "4"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "4",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "4",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "5",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "4": [
+    {
+     "code": "SYBIL_CLUSTER",
+     "related": [
+      "2",
+      "3",
+      "5",
+      "6"
+     ],
+     "evidence": {
+      "key": "c:2",
+      "rule": "SYBIL_CLUSTER",
+      "clusterId": "c:2",
+      "size": 5,
+      "insideShare": 1,
+      "signals": [
+       {
+        "pair": [
+         "2",
+         "3"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "4"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "4"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "4",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "4",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "5",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "5": [
+    {
+     "code": "SYBIL_CLUSTER",
+     "related": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "evidence": {
+      "key": "c:2",
+      "rule": "SYBIL_CLUSTER",
+      "clusterId": "c:2",
+      "size": 5,
+      "insideShare": 1,
+      "signals": [
+       {
+        "pair": [
+         "2",
+         "3"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "4"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "4"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "4",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "4",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "5",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "6": [
+    {
+     "code": "SYBIL_CLUSTER",
+     "related": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "evidence": {
+      "key": "c:2",
+      "rule": "SYBIL_CLUSTER",
+      "clusterId": "c:2",
+      "size": 5,
+      "insideShare": 1,
+      "signals": [
+       {
+        "pair": [
+         "2",
+         "3"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "4"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "2",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "4"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "3",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "4",
+         "5"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "4",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       },
+       {
+        "pair": [
+         "5",
+         "6"
+        ],
+        "signals": [
+         "common_funder",
+         "registered_together"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "riskFlags": {
+   "2": [
+    "SYBIL_CLUSTER"
+   ],
+   "3": [
+    "SYBIL_CLUSTER"
+   ],
+   "4": [
+    "SYBIL_CLUSTER"
+   ],
+   "5": [
+    "SYBIL_CLUSTER"
+   ],
+   "6": [
+    "SYBIL_CLUSTER"
+   ]
+  },
+  "stats": {
+   "agents": 6,
+   "paidEdges": 11,
+   "ratedEdges": 0,
+   "cycles": 0,
+   "expansions": 0,
+   "capped": false,
+   "rings": 0
+  }
+ }
+}

@@ -1,0 +1,659 @@
+{
+ "id": "collusion-ring",
+ "title": "5-node ring with 2 outside edges: COLLUSION_RING on 1..5, not on the outsiders",
+ "specHash": "0x432c6a31c84554f5cd84764beb3f971b25246697eb40086e92bc1be1bcf3e4cf",
+ "config": {
+  "neutralFunders": [
+   "0x33d1000000000000000000000000000000000acc"
+  ],
+  "sharedHostSuffixes": [
+   "vercel.app",
+   "railway.app"
+  ],
+  "chainpeValidators": [
+   "0x00000000000000000000000000000000000c0de1"
+  ]
+ },
+ "evalTime": 1796083200,
+ "world": {
+  "agents": [
+   {
+    "agentId": "1",
+    "owner": "0xa000000000000000000000000000000000000001",
+    "wallet": "0xb000000000000000000000000000000000000001",
+    "registeredAt": 1790899200,
+    "registeredBlock": 95449600,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "2",
+    "owner": "0xa000000000000000000000000000000000000002",
+    "wallet": "0xb000000000000000000000000000000000000002",
+    "registeredAt": 1790899200,
+    "registeredBlock": 95449600,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "3",
+    "owner": "0xa000000000000000000000000000000000000003",
+    "wallet": "0xb000000000000000000000000000000000000003",
+    "registeredAt": 1790899200,
+    "registeredBlock": 95449600,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "4",
+    "owner": "0xa000000000000000000000000000000000000004",
+    "wallet": "0xb000000000000000000000000000000000000004",
+    "registeredAt": 1790899200,
+    "registeredBlock": 95449600,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "5",
+    "owner": "0xa000000000000000000000000000000000000005",
+    "wallet": "0xb000000000000000000000000000000000000005",
+    "registeredAt": 1790899200,
+    "registeredBlock": 95449600,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "6",
+    "owner": "0xa000000000000000000000000000000000000006",
+    "wallet": "0xb000000000000000000000000000000000000006",
+    "registeredAt": 1790899200,
+    "registeredBlock": 95449600,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "7",
+    "owner": "0xa000000000000000000000000000000000000007",
+    "wallet": "0xb000000000000000000000000000000000000007",
+    "registeredAt": 1790899200,
+    "registeredBlock": 95449600,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   }
+  ],
+  "requests": [
+   {
+    "requestId": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+    "paymentId": "0x055b549654ff49b16893efe175cffcdcfdbb11ac3d07e703716b8d4c9f74edbf",
+    "block": 96832000,
+    "logIndex": 7,
+    "provider": "2",
+    "consumer": "1",
+    "payer": "0xb000000000000000000000000000000000000001",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1793663400,
+    "terminalAt": 1793664000,
+    "confirmedAt": 1793663700,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+    "paymentId": "0x759d87e3bcc57292635ae57d514719f58456ea28ac8d9dfb4e69a405a5c01414",
+    "block": 96918400,
+    "logIndex": 9,
+    "provider": "3",
+    "consumer": "1",
+    "payer": "0xb000000000000000000000000000000000000001",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1793836200,
+    "terminalAt": 1793836800,
+    "confirmedAt": 1793836500,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x60afb8d6e04b7f90556c4969210ef9f814bdcd1ad838464d09997e363cb7f213",
+    "paymentId": "0x64d7cd96676e6fbed965aea8d9636c2d2d9e8077715850784855cb4da42df8b8",
+    "block": 97004800,
+    "logIndex": 11,
+    "provider": "3",
+    "consumer": "2",
+    "payer": "0xb000000000000000000000000000000000000002",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1794009000,
+    "terminalAt": 1794009600,
+    "confirmedAt": 1794009300,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x1adb7bc0a66d78024d45f816d4fd1b55f279d4b7de418e8cd85206d517dd32b2",
+    "paymentId": "0x28ab85203f770309015d67de58caac39db7e68f02f2c6642dfdc1000eee93f40",
+    "block": 97091200,
+    "logIndex": 13,
+    "provider": "4",
+    "consumer": "2",
+    "payer": "0xb000000000000000000000000000000000000002",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1794181800,
+    "terminalAt": 1794182400,
+    "confirmedAt": 1794182100,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0xc0374dd1d09e875a577f87e74d9a7638b02eb791eabfdc4e3faa8bee15e8bef0",
+    "paymentId": "0xb2a9dd4014184b42ed06c36a440feeb047b5d08a335b2cc7e076d3645ea13b4d",
+    "block": 97177600,
+    "logIndex": 15,
+    "provider": "4",
+    "consumer": "3",
+    "payer": "0xb000000000000000000000000000000000000003",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1794354600,
+    "terminalAt": 1794355200,
+    "confirmedAt": 1794354900,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x7f26a081f1d229f901ee4a3e900d5de3fd07c43f5b9ec45ca402a841b555d2c9",
+    "paymentId": "0x8136b6abd07af22dae4705568200283989daa62adbd82d3b12b70ab52748aef1",
+    "block": 97264000,
+    "logIndex": 17,
+    "provider": "5",
+    "consumer": "3",
+    "payer": "0xb000000000000000000000000000000000000003",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1794527400,
+    "terminalAt": 1794528000,
+    "confirmedAt": 1794527700,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0xa445dccd49b4af65d10b28f59462a5b051f841c1d0a59b432b0c6bee8c9f01ee",
+    "paymentId": "0x157bbe185b40baa4df940107de6499fe5c2ac6ef1a351e1cdae09e5e984960f1",
+    "block": 97350400,
+    "logIndex": 19,
+    "provider": "5",
+    "consumer": "4",
+    "payer": "0xb000000000000000000000000000000000000004",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1794700200,
+    "terminalAt": 1794700800,
+    "confirmedAt": 1794700500,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0xf8d92a7004fa43954b8013430dca6053fa79275e14130b42f37f38e041fa1264",
+    "paymentId": "0x3fb83ef429d584d8ead3d32858b5663d127568aba41d2898f388af6f5b385bbd",
+    "block": 97436800,
+    "logIndex": 21,
+    "provider": "1",
+    "consumer": "4",
+    "payer": "0xb000000000000000000000000000000000000004",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1794873000,
+    "terminalAt": 1794873600,
+    "confirmedAt": 1794873300,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x1a01d66c9a8e3310576f891f866fba5e98442f2180ca3ffff27f00a954aea614",
+    "paymentId": "0x836f8c5ebfc2d987c700c74d68e1b9d6674fb3ae17a0ad84ef17bfe583484a71",
+    "block": 97523200,
+    "logIndex": 23,
+    "provider": "1",
+    "consumer": "5",
+    "payer": "0xb000000000000000000000000000000000000005",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795045800,
+    "terminalAt": 1795046400,
+    "confirmedAt": 1795046100,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x9e4f425129ba715e4773874bed121d8d42a8a6640966d6d0ddca16da7d709317",
+    "paymentId": "0x9fdbf80b91e7aa1e4cd8db08d8251b9c99068bb321b037cae7208531baf42304",
+    "block": 97609600,
+    "logIndex": 25,
+    "provider": "2",
+    "consumer": "5",
+    "payer": "0xb000000000000000000000000000000000000005",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795218600,
+    "terminalAt": 1795219200,
+    "confirmedAt": 1795218900,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x6678b63d3b87d4e311484933a37f4a23b1f12f974779429952e17a929c85af2d",
+    "paymentId": "0x4d28891a97604e17aa4fc9458286c2b0eeab0a8e5dcefd32dcf8a7e5d8cbf8ab",
+    "block": 97825600,
+    "logIndex": 27,
+    "provider": "1",
+    "consumer": "6",
+    "payer": "0xb000000000000000000000000000000000000006",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795650600,
+    "terminalAt": 1795651200,
+    "confirmedAt": 1795650900,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   },
+   {
+    "requestId": "0x688b7798c716ec9dc0f4e7b8d7f026e51a15eed5c6b535183fe2bc879c00b296",
+    "paymentId": "0xb8dc7c5bdb556a40534030c8612979c86d413622aec33d40e318dc6ae76f27bc",
+    "block": 97868800,
+    "logIndex": 28,
+    "provider": "3",
+    "consumer": "7",
+    "payer": "0xb000000000000000000000000000000000000007",
+    "mode": "escrow",
+    "outcome": "confirmed",
+    "payerShareBps": null,
+    "amountAtomic": "500000",
+    "refundedAtomic": "0",
+    "evidenceLevel": 2,
+    "paidAt": 1795737000,
+    "terminalAt": 1795737600,
+    "confirmedAt": 1795737300,
+    "priceAtomic": "500000",
+    "disputeOpened": false,
+    "disputeOpen": false
+   }
+  ],
+  "feedback": [
+   {
+    "agentId": "2",
+    "client": "0xb000000000000000000000000000000000000001",
+    "clientAgentId": "1",
+    "feedbackIndex": 1,
+    "value": 90,
+    "requestId": "0xfd0b88dc7d7082d267f01a191137710d06845601a452ebff930fa6bde78eeb89",
+    "block": 96833800,
+    "logIndex": 8,
+    "time": 1793667600,
+    "counted": true,
+    "revoked": false,
+    "fileOk": true,
+    "evidenceLevel": 2
+   },
+   {
+    "agentId": "3",
+    "client": "0xb000000000000000000000000000000000000001",
+    "clientAgentId": "1",
+    "feedbackIndex": 1,
+    "value": 90,
+    "requestId": "0x842860b3936f2439813abc6603e09621758538f0cd01a05e19f8dc0f02adae93",
+    "block": 96920200,
+    "logIndex": 10,
+    "time": 1793840400,
+    "counted": true,
+    "revoked": false,
+    "fileOk": true,
+    "evidenceLevel": 2
+   },
+   {
+    "agentId": "3",
+    "client": "0xb000000000000000000000000000000000000002",
+    "clientAgentId": "2",
+    "feedbackIndex": 1,
+    "value": 90,
+    "requestId": "0x60afb8d6e04b7f90556c4969210ef9f814bdcd1ad838464d09997e363cb7f213",
+    "block": 97006600,
+    "logIndex": 12,
+    "time": 1794013200,
+    "counted": true,
+    "revoked": false,
+    "fileOk": true,
+    "evidenceLevel": 2
+   },
+   {
+    "agentId": "4",
+    "client": "0xb000000000000000000000000000000000000002",
+    "clientAgentId": "2",
+    "feedbackIndex": 1,
+    "value": 90,
+    "requestId": "0x1adb7bc0a66d78024d45f816d4fd1b55f279d4b7de418e8cd85206d517dd32b2",
+    "block": 97093000,
+    "logIndex": 14,
+    "time": 1794186000,
+    "counted": true,
+    "revoked": false,
+    "fileOk": true,
+    "evidenceLevel": 2
+   },
+   {
+    "agentId": "4",
+    "client": "0xb000000000000000000000000000000000000003",
+    "clientAgentId": "3",
+    "feedbackIndex": 1,
+    "value": 90,
+    "requestId": "0xc0374dd1d09e875a577f87e74d9a7638b02eb791eabfdc4e3faa8bee15e8bef0",
+    "block": 97179400,
+    "logIndex": 16,
+    "time": 1794358800,
+    "counted": true,
+    "revoked": false,
+    "fileOk": true,
+    "evidenceLevel": 2
+   },
+   {
+    "agentId": "5",
+    "client": "0xb000000000000000000000000000000000000003",
+    "clientAgentId": "3",
+    "feedbackIndex": 1,
+    "value": 90,
+    "requestId": "0x7f26a081f1d229f901ee4a3e900d5de3fd07c43f5b9ec45ca402a841b555d2c9",
+    "block": 97265800,
+    "logIndex": 18,
+    "time": 1794531600,
+    "counted": true,
+    "revoked": false,
+    "fileOk": true,
+    "evidenceLevel": 2
+   },
+   {
+    "agentId": "5",
+    "client": "0xb000000000000000000000000000000000000004",
+    "clientAgentId": "4",
+    "feedbackIndex": 1,
+    "value": 90,
+    "requestId": "0xa445dccd49b4af65d10b28f59462a5b051f841c1d0a59b432b0c6bee8c9f01ee",
+    "block": 97352200,
+    "logIndex": 20,
+    "time": 1794704400,
+    "counted": true,
+    "revoked": false,
+    "fileOk": true,
+    "evidenceLevel": 2
+   },
+   {
+    "agentId": "1",
+    "client": "0xb000000000000000000000000000000000000004",
+    "clientAgentId": "4",
+    "feedbackIndex": 1,
+    "value": 90,
+    "requestId": "0xf8d92a7004fa43954b8013430dca6053fa79275e14130b42f37f38e041fa1264",
+    "block": 97438600,
+    "logIndex": 22,
+    "time": 1794877200,
+    "counted": true,
+    "revoked": false,
+    "fileOk": true,
+    "evidenceLevel": 2
+   },
+   {
+    "agentId": "1",
+    "client": "0xb000000000000000000000000000000000000005",
+    "clientAgentId": "5",
+    "feedbackIndex": 1,
+    "value": 90,
+    "requestId": "0x1a01d66c9a8e3310576f891f866fba5e98442f2180ca3ffff27f00a954aea614",
+    "block": 97525000,
+    "logIndex": 24,
+    "time": 1795050000,
+    "counted": true,
+    "revoked": false,
+    "fileOk": true,
+    "evidenceLevel": 2
+   },
+   {
+    "agentId": "2",
+    "client": "0xb000000000000000000000000000000000000005",
+    "clientAgentId": "5",
+    "feedbackIndex": 1,
+    "value": 90,
+    "requestId": "0x9e4f425129ba715e4773874bed121d8d42a8a6640966d6d0ddca16da7d709317",
+    "block": 97611400,
+    "logIndex": 26,
+    "time": 1795222800,
+    "counted": true,
+    "revoked": false,
+    "fileOk": true,
+    "evidenceLevel": 2
+   }
+  ],
+  "validations": [],
+  "paymentFailures": [],
+  "transfers": [],
+  "raters": {},
+  "overrides": {}
+ },
+ "expected": {
+  "clusters": {},
+  "graphFlags": {
+   "1": [
+    {
+     "code": "COLLUSION_RING",
+     "related": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "evidence": {
+      "key": "a:1,a:2,a:3,a:4,a:5",
+      "rule": "COLLUSION_RING",
+      "nodes": [
+       "a:1",
+       "a:2",
+       "a:3",
+       "a:4",
+       "a:5"
+      ],
+      "density": 1,
+      "internalWeight": 20,
+      "externalWeight": 2
+     }
+    }
+   ],
+   "2": [
+    {
+     "code": "COLLUSION_RING",
+     "related": [
+      "1",
+      "3",
+      "4",
+      "5"
+     ],
+     "evidence": {
+      "key": "a:1,a:2,a:3,a:4,a:5",
+      "rule": "COLLUSION_RING",
+      "nodes": [
+       "a:1",
+       "a:2",
+       "a:3",
+       "a:4",
+       "a:5"
+      ],
+      "density": 1,
+      "internalWeight": 20,
+      "externalWeight": 2
+     }
+    }
+   ],
+   "3": [
+    {
+     "code": "COLLUSION_RING",
+     "related": [
+      "1",
+      "2",
+      "4",
+      "5"
+     ],
+     "evidence": {
+      "key": "a:1,a:2,a:3,a:4,a:5",
+      "rule": "COLLUSION_RING",
+      "nodes": [
+       "a:1",
+       "a:2",
+       "a:3",
+       "a:4",
+       "a:5"
+      ],
+      "density": 1,
+      "internalWeight": 20,
+      "externalWeight": 2
+     }
+    }
+   ],
+   "4": [
+    {
+     "code": "COLLUSION_RING",
+     "related": [
+      "1",
+      "2",
+      "3",
+      "5"
+     ],
+     "evidence": {
+      "key": "a:1,a:2,a:3,a:4,a:5",
+      "rule": "COLLUSION_RING",
+      "nodes": [
+       "a:1",
+       "a:2",
+       "a:3",
+       "a:4",
+       "a:5"
+      ],
+      "density": 1,
+      "internalWeight": 20,
+      "externalWeight": 2
+     }
+    }
+   ],
+   "5": [
+    {
+     "code": "COLLUSION_RING",
+     "related": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "evidence": {
+      "key": "a:1,a:2,a:3,a:4,a:5",
+      "rule": "COLLUSION_RING",
+      "nodes": [
+       "a:1",
+       "a:2",
+       "a:3",
+       "a:4",
+       "a:5"
+      ],
+      "density": 1,
+      "internalWeight": 20,
+      "externalWeight": 2
+     }
+    }
+   ]
+  },
+  "riskFlags": {
+   "1": [
+    "COLLUSION_RING"
+   ],
+   "2": [
+    "COLLUSION_RING"
+   ],
+   "3": [
+    "COLLUSION_RING"
+   ],
+   "4": [
+    "COLLUSION_RING"
+   ],
+   "5": [
+    "COLLUSION_RING"
+   ]
+  },
+  "stats": {
+   "agents": 7,
+   "paidEdges": 12,
+   "ratedEdges": 10,
+   "cycles": 0,
+   "expansions": 0,
+   "capped": false,
+   "rings": 1
+  }
+ }
+}

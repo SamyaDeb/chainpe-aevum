@@ -1,0 +1,252 @@
+{
+ "id": "neutral-faucet",
+ "title": "Neutral faucet funder never clusters (1..5); the same pattern from a private funder clusters 6 + 7",
+ "specHash": "0x432c6a31c84554f5cd84764beb3f971b25246697eb40086e92bc1be1bcf3e4cf",
+ "config": {
+  "neutralFunders": [
+   "0x33d1000000000000000000000000000000000acc"
+  ],
+  "sharedHostSuffixes": [
+   "vercel.app",
+   "railway.app"
+  ],
+  "chainpeValidators": [
+   "0x00000000000000000000000000000000000c0de1"
+  ]
+ },
+ "evalTime": 1796083200,
+ "world": {
+  "agents": [
+   {
+    "agentId": "1",
+    "owner": "0xa000000000000000000000000000000000000001",
+    "wallet": "0xb000000000000000000000000000000000000001",
+    "registeredAt": 1795651200,
+    "registeredBlock": 97825600,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "2",
+    "owner": "0xa000000000000000000000000000000000000002",
+    "wallet": "0xb000000000000000000000000000000000000002",
+    "registeredAt": 1795651260,
+    "registeredBlock": 97825630,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "3",
+    "owner": "0xa000000000000000000000000000000000000003",
+    "wallet": "0xb000000000000000000000000000000000000003",
+    "registeredAt": 1795651320,
+    "registeredBlock": 97825660,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "4",
+    "owner": "0xa000000000000000000000000000000000000004",
+    "wallet": "0xb000000000000000000000000000000000000004",
+    "registeredAt": 1795651380,
+    "registeredBlock": 97825690,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "5",
+    "owner": "0xa000000000000000000000000000000000000005",
+    "wallet": "0xb000000000000000000000000000000000000005",
+    "registeredAt": 1795651440,
+    "registeredBlock": 97825720,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "6",
+    "owner": "0xa000000000000000000000000000000000000006",
+    "wallet": "0xb000000000000000000000000000000000000006",
+    "registeredAt": 1795651200,
+    "registeredBlock": 97825600,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   },
+   {
+    "agentId": "7",
+    "owner": "0xa000000000000000000000000000000000000007",
+    "wallet": "0xb000000000000000000000000000000000000007",
+    "registeredAt": 1795651260,
+    "registeredBlock": 97825630,
+    "domainVerified": false,
+    "endpointHosts": [],
+    "availability24h": null
+   }
+  ],
+  "requests": [],
+  "feedback": [],
+  "validations": [],
+  "paymentFailures": [],
+  "transfers": [
+   {
+    "from": "0x33d1000000000000000000000000000000000acc",
+    "to": "0xa000000000000000000000000000000000000001",
+    "time": 1795647600,
+    "block": 97823800,
+    "logIndex": 1,
+    "token": "native"
+   },
+   {
+    "from": "0x33d1000000000000000000000000000000000acc",
+    "to": "0xb000000000000000000000000000000000000001",
+    "time": 1795647630,
+    "block": 97823815,
+    "logIndex": 2,
+    "token": "tusd8"
+   },
+   {
+    "from": "0x33d1000000000000000000000000000000000acc",
+    "to": "0xa000000000000000000000000000000000000002",
+    "time": 1795647720,
+    "block": 97823860,
+    "logIndex": 4,
+    "token": "native"
+   },
+   {
+    "from": "0x33d1000000000000000000000000000000000acc",
+    "to": "0xb000000000000000000000000000000000000002",
+    "time": 1795647750,
+    "block": 97823875,
+    "logIndex": 5,
+    "token": "tusd8"
+   },
+   {
+    "from": "0x33d1000000000000000000000000000000000acc",
+    "to": "0xa000000000000000000000000000000000000003",
+    "time": 1795647840,
+    "block": 97823920,
+    "logIndex": 7,
+    "token": "native"
+   },
+   {
+    "from": "0x33d1000000000000000000000000000000000acc",
+    "to": "0xb000000000000000000000000000000000000003",
+    "time": 1795647870,
+    "block": 97823935,
+    "logIndex": 8,
+    "token": "tusd8"
+   },
+   {
+    "from": "0x33d1000000000000000000000000000000000acc",
+    "to": "0xa000000000000000000000000000000000000004",
+    "time": 1795647960,
+    "block": 97823980,
+    "logIndex": 10,
+    "token": "native"
+   },
+   {
+    "from": "0x33d1000000000000000000000000000000000acc",
+    "to": "0xb000000000000000000000000000000000000004",
+    "time": 1795647990,
+    "block": 97823995,
+    "logIndex": 11,
+    "token": "tusd8"
+   },
+   {
+    "from": "0x33d1000000000000000000000000000000000acc",
+    "to": "0xa000000000000000000000000000000000000005",
+    "time": 1795648080,
+    "block": 97824040,
+    "logIndex": 13,
+    "token": "native"
+   },
+   {
+    "from": "0x33d1000000000000000000000000000000000acc",
+    "to": "0xb000000000000000000000000000000000000005",
+    "time": 1795648110,
+    "block": 97824055,
+    "logIndex": 14,
+    "token": "tusd8"
+   },
+   {
+    "from": "0xcccccccccccccccccccccccccccccccccccccccc",
+    "to": "0xa000000000000000000000000000000000000006",
+    "time": 1795647600,
+    "block": 97823800,
+    "logIndex": 16,
+    "token": "native"
+   },
+   {
+    "from": "0xcccccccccccccccccccccccccccccccccccccccc",
+    "to": "0xa000000000000000000000000000000000000007",
+    "time": 1795647720,
+    "block": 97823860,
+    "logIndex": 18,
+    "token": "native"
+   }
+  ],
+  "raters": {},
+  "overrides": {}
+ },
+ "expected": {
+  "clusters": {
+   "c:6": {
+    "members": [
+     "6",
+     "7"
+    ],
+    "confidence": 0.6,
+    "signals": [
+     {
+      "pair": [
+       "6",
+       "7"
+      ],
+      "signals": [
+       "common_funder",
+       "registered_together"
+      ]
+     }
+    ]
+   }
+  },
+  "graphFlags": {},
+  "riskFlags": {
+   "1": [
+    "NEW_AGENT"
+   ],
+   "2": [
+    "NEW_AGENT"
+   ],
+   "3": [
+    "NEW_AGENT"
+   ],
+   "4": [
+    "NEW_AGENT"
+   ],
+   "5": [
+    "NEW_AGENT"
+   ],
+   "6": [
+    "NEW_AGENT"
+   ],
+   "7": [
+    "NEW_AGENT"
+   ]
+  },
+  "stats": {
+   "agents": 7,
+   "paidEdges": 0,
+   "ratedEdges": 0,
+   "cycles": 0,
+   "expansions": 0,
+   "capped": false,
+   "rings": 0
+  }
+ }
+}
