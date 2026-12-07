@@ -1,0 +1,160 @@
+# CI for ChainPe on Aevum.
+# Every action is pinned to a full commit SHA (scripts/provenance-pins.json); provenance-check enforces it.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: lint, typecheck, test, provenance
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: DB migrations consistent with the schema (drizzle-kit check + no drift)
+        run: npm run db:check
+      # M3 integration tests: anvil (shanghai) + the real contracts (devkit deploys them with the forge scripts) + compose Postgres
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.5.1
+      - name: forge deps + build (the dev chain deploys these artifacts)
+        run: bash scripts/install-forge-deps.sh && cd contracts && forge build
+      - name: Postgres 16 (docker compose)
+        run: docker compose up -d --wait postgres
+      - run: npm test
+      - name: provenance check (no Arc files, pinned deps, pins listed)
+        run: npm run check:provenance
+
+  dashboard:
+    name: dashboard build + Playwright (mock mode, 375 / 1440 px)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # typecheck + unit tests (Vitest, jsdom) run in the node job with every workspace
+      - name: production build (live mode, CSP meta from the shared network definitions)
+        run: npm run dashboard:build
+      - name: Playwright browser (Chromium build pinned by @playwright/test 1.64.1)
+        run: npx playwright install --with-deps chromium
+        working-directory: apps/dashboard
+      - name: Playwright flows against the mock build (session wizard, approval, payment details, chain gate, no horizontal scroll)
+        run: npm run dashboard:e2e
+
+  dashboard-stack:
+    name: dashboard live data against the local stack (anvil + API + indexer + relayer)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.5.1
+      - name: forge deps + build (the dev chain deploys these artifacts)
+        run: bash scripts/install-forge-deps.sh && cd contracts && forge build
+      - name: Postgres 16 (docker compose)
+        run: docker compose up -d --wait postgres
+      - name: Playwright browser (Chromium build pinned by @playwright/test 1.64.1)
+        run: npx playwright install --with-deps chromium
+        working-directory: apps/dashboard
+      - name: AC — payment included → confirmed on /tx/:id over the WS hub, no reload (375 / 1440 px)
+        run: npm run dashboard:e2e:stack
+
+  e2e:
+    name: E2E-01…12 + examples smoke on the local stack
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.5.1
+      - name: forge deps + build (the dev chain deploys these artifacts)
+        run: bash scripts/install-forge-deps.sh && cd contracts && forge build
+      - name: Postgres 16 (docker compose)
+        run: docker compose up -d --wait postgres
+      - name: Playwright browser (E2E-01 step 13, live dashboard build)
+        run: npx playwright install --with-deps chromium
+        working-directory: apps/dashboard
+      # one isolated anvil + database per scenario file, files in parallel; anvil only, never Aevum
+      - name: E2E suite (scripts/e2e/run.ts)
+        run: npm run e2e -- --workers 2
+
+  contracts:
+    name: forge build, test, opcode check
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.5.1
+      - name: ERC-8004 vendored files are byte-identical to the pinned upstream commit
+        run: npm run check:erc8004
+      - name: install pinned Solidity deps (forge-std, OpenZeppelin, OpenZeppelin upgradeable)
+        run: bash scripts/install-forge-deps.sh
+      - name: forge build
+        working-directory: contracts
+        run: forge build --sizes
+        env:
+          FOUNDRY_PROFILE: ci
+      - name: forge test
+        working-directory: contracts
+        run: forge test
+        env:
+          FOUNDRY_PROFILE: ci
+      - name: opcode check (Aevum = shanghai, no TSTORE/TLOAD/MCOPY/BLOB*)
+        run: npm run check:opcodes
+      - name: generated ABIs are up to date (packages/shared/abi)
+        run: npm run abi:check
+      - name: intent golden vectors are up to date (packages/shared/test/vectors.json)
+        run: npm run contracts:vectors && git diff --exit-code -- packages/shared/test/vectors.json
+
+  gitleaks:
+    name: secret scan
+    runs-on: ubuntu-24.04
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: install gitleaks (checksum-verified)
+        run: |
+          curl -sSfL -o gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tgz" | sha256sum -c -
+          tar -xzf gitleaks.tgz gitleaks && rm gitleaks.tgz
+      - name: scan full git history
+        run: ./gitleaks git --redact --verbose --exit-code 1 .
