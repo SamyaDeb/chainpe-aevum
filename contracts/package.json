@@ -1,0 +1,14 @@
+{
+  "name": "@chainpe-aevum/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "ChainPe Solidity contracts (Foundry, solc 0.8.28, evm shanghai)",
+  "scripts": {
+    "deps": "bash ../scripts/install-forge-deps.sh",
+    "build": "forge build",
+    "test": "forge test",
+    "check:opcodes": "tsx ../scripts/check-opcodes.ts"
+  }
+}
