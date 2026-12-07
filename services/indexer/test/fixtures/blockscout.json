@@ -1,0 +1,165 @@
+{
+  "_comment": "Mock Blockscout. Item fields follow the live API (internal-transactions: transaction_hash, index, block_number, timestamp, from.hash, to.hash, value, success; token-transfers: transaction_hash, log_index, token.address, total.value). Lists are newest first, paged with next_page_params. Keys: <address lowercase>/<list>; value: pages in order.",
+  "token": "0x456569838f1d43009a91eba4263147afd7233483",
+  "addresses": {
+    "faucetFunded": "0xa000000000000000000000000000000000000001",
+    "topLevel": "0xa000000000000000000000000000000000000002",
+    "tokenOnly": "0xa000000000000000000000000000000000000003",
+    "nothing": "0xa000000000000000000000000000000000000004",
+    "ignoredOnly": "0xa000000000000000000000000000000000000005"
+  },
+  "expectedFirstFunder": {
+    "faucetFunded": "0x33d19bde2e1798c13808f17bfba1780b28e4bacc",
+    "topLevel": "0xb000000000000000000000000000000000000002",
+    "tokenOnly": "0xb000000000000000000000000000000000000003",
+    "nothing": null,
+    "ignoredOnly": null
+  },
+  "lists": {
+    "0xa000000000000000000000000000000000000001/internal-transactions": [
+      {
+        "items": [
+          {
+            "transaction_hash": "0x1100000000000000000000000000000000000000000000000000000000000002",
+            "index": 1,
+            "block_number": 3316900,
+            "timestamp": "2026-11-16T11:30:00.000000Z",
+            "from": { "hash": "0xB0000000000000000000000000000000000000FF" },
+            "to": { "hash": "0xA000000000000000000000000000000000000001" },
+            "value": "1000000000000000000",
+            "success": true,
+            "type": "call"
+          }
+        ],
+        "next_page_params": { "block_number": 3316800, "index": 1, "items_count": 50, "transaction_index": 0 }
+      },
+      {
+        "items": [
+          {
+            "transaction_hash": "0xcbaa904fd9465672dee7c306092aced040db9e5727f78141cd39261532908616",
+            "index": 1,
+            "block_number": 3316727,
+            "timestamp": "2026-11-16T11:21:36.000000Z",
+            "from": { "hash": "0x33d19Bde2e1798c13808f17BfBa1780b28e4bACC" },
+            "to": { "hash": "0xA000000000000000000000000000000000000001" },
+            "value": "5000000000000000000",
+            "success": true,
+            "type": "call"
+          }
+        ],
+        "next_page_params": null
+      }
+    ],
+    "0xa000000000000000000000000000000000000001/token-transfers": [
+      {
+        "items": [
+          {
+            "transaction_hash": "0xd311369ecd8a75a40f3560bc861eeae7243d700ff251eca9a4f76b00d224bfd5",
+            "log_index": 0,
+            "block_number": 3317237,
+            "timestamp": "2026-11-16T11:30:12.000000Z",
+            "from": { "hash": "0x4551B2a3dE4F43e6613E23edf798Ab4FB0211564" },
+            "to": { "hash": "0xa000000000000000000000000000000000000001" },
+            "token": { "address": "0x456569838f1d43009A91ebA4263147Afd7233483" },
+            "total": { "value": "1000000", "decimals": "6" }
+          }
+        ],
+        "next_page_params": null
+      }
+    ],
+    "0xa000000000000000000000000000000000000002/transactions": [
+      {
+        "items": [
+          {
+            "hash": "0x2200000000000000000000000000000000000000000000000000000000000002",
+            "block_number": 95,
+            "timestamp": "2026-11-15T10:00:00.000000Z",
+            "from": { "hash": "0xB000000000000000000000000000000000000002" },
+            "to": { "hash": "0xA000000000000000000000000000000000000002" },
+            "value": "2000000000000000000",
+            "status": "ok",
+            "result": "success"
+          },
+          {
+            "hash": "0x2200000000000000000000000000000000000000000000000000000000000001",
+            "block_number": 90,
+            "timestamp": "2026-11-15T09:00:00.000000Z",
+            "from": { "hash": "0xB0000000000000000000000000000000000000EE" },
+            "to": { "hash": "0xA000000000000000000000000000000000000002" },
+            "value": "2000000000000000000",
+            "status": "error",
+            "result": "Reverted"
+          }
+        ],
+        "next_page_params": null
+      }
+    ],
+    "0xa000000000000000000000000000000000000003/token-transfers": [
+      {
+        "items": [
+          {
+            "transaction_hash": "0x3300000000000000000000000000000000000000000000000000000000000002",
+            "log_index": 3,
+            "block_number": 50,
+            "timestamp": "2026-11-14T10:00:00.000000Z",
+            "from": { "hash": "0xB000000000000000000000000000000000000003" },
+            "to": { "hash": "0xA000000000000000000000000000000000000003" },
+            "token": { "address": "0x456569838f1d43009A91ebA4263147Afd7233483" },
+            "total": { "value": "250000", "decimals": "6" }
+          },
+          {
+            "transaction_hash": "0x3300000000000000000000000000000000000000000000000000000000000001",
+            "log_index": 0,
+            "block_number": 10,
+            "timestamp": "2026-11-13T10:00:00.000000Z",
+            "from": { "hash": "0xB0000000000000000000000000000000000000DD" },
+            "to": { "hash": "0xA000000000000000000000000000000000000003" },
+            "token": { "address": "0x9999999999999999999999999999999999999999" },
+            "total": { "value": "250000", "decimals": "6" }
+          }
+        ],
+        "next_page_params": null
+      }
+    ],
+    "0xa000000000000000000000000000000000000005/internal-transactions": [
+      {
+        "items": [
+          {
+            "transaction_hash": "0x5500000000000000000000000000000000000000000000000000000000000001",
+            "index": 0,
+            "block_number": 70,
+            "timestamp": "2026-11-14T10:00:00.000000Z",
+            "from": { "hash": "0xB0000000000000000000000000000000000000CC" },
+            "to": { "hash": "0xA000000000000000000000000000000000000005" },
+            "value": "1000",
+            "success": false,
+            "type": "call"
+          },
+          {
+            "transaction_hash": "0x5500000000000000000000000000000000000000000000000000000000000002",
+            "index": 2,
+            "block_number": 71,
+            "timestamp": "2026-11-14T10:01:00.000000Z",
+            "from": { "hash": "0xB0000000000000000000000000000000000000CB" },
+            "to": { "hash": "0xA000000000000000000000000000000000000005" },
+            "value": "0",
+            "success": true,
+            "type": "call"
+          },
+          {
+            "transaction_hash": "0x5500000000000000000000000000000000000000000000000000000000000003",
+            "index": 0,
+            "block_number": 72,
+            "timestamp": "2026-11-14T10:02:00.000000Z",
+            "from": { "hash": "0xA000000000000000000000000000000000000005" },
+            "to": { "hash": "0xB0000000000000000000000000000000000000CA" },
+            "value": "1000",
+            "success": true,
+            "type": "call"
+          }
+        ],
+        "next_page_params": null
+      }
+    ]
+  }
+}
