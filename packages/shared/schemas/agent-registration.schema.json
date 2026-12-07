@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chainpe.dev/schemas/agent-registration.schema.json",
+  "title": "ERC-8004 agent registration file (registration-v1) with the ChainPe extension",
+  "description": "The agentURI target. Unknown top-level keys are allowed (other ERC-8004 readers may add some); the `chainpe` object is strict.",
+  "type": "object",
+  "required": ["type", "name", "description", "services", "registrations"],
+  "properties": {
+    "type": { "const": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "description": { "type": "string", "maxLength": 4000 },
+    "image": { "type": "string", "pattern": "^(https://|ipfs://|data:image/)" },
+    "services": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": ["name", "endpoint"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "endpoint": { "type": "string", "minLength": 1, "maxLength": 512 },
+          "version": { "type": "string", "maxLength": 64 }
+        }
+      }
+    },
+    "x402Support": { "type": "boolean" },
+    "active": { "type": "boolean" },
+    "registrations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": ["agentId", "agentRegistry"],
+        "properties": {
+          "agentId": { "type": "integer", "minimum": 0 },
+          "agentRegistry": { "$ref": "#/$defs/caip10" }
+        }
+      }
+    },
+    "supportedTrust": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 64 }
+    },
+    "chainpe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version"],
+      "properties": {
+        "version": { "const": "1" },
+        "services": { "type": "array", "maxItems": 20, "uniqueItems": true, "items": { "$ref": "#/$defs/bytes32" } },
+        "capabilities": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$", "maxLength": 64 }
+        },
+        "paymentModes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["escrow", "direct"] }
+        },
+        "paymentTokens": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^eip155:[0-9]+/erc20:0x[0-9a-fA-F]{40}$" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bytes32": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },
+    "caip10": { "type": "string", "pattern": "^eip155:[0-9]+:0x[0-9a-fA-F]{40}$" }
+  }
+}

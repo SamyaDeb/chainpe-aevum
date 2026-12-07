@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chainpe.dev/schemas/feedback.schema.json",
+  "title": "ERC-8004 feedback file written by ChainPe (feedbackURI target)",
+  "description": "Spec MUST fields + proofOfPayment + the ChainPe extension. ChainPe writes value 0..100 with valueDecimals 0.",
+  "type": "object",
+  "required": ["agentRegistry", "agentId", "clientAddress", "createdAt", "value", "valueDecimals"],
+  "properties": {
+    "agentRegistry": { "$ref": "#/$defs/caip10" },
+    "agentId": { "type": "integer", "minimum": 1 },
+    "clientAddress": { "$ref": "#/$defs/caip10" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "value": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "valueDecimals": { "const": 0 },
+    "tag1": { "type": "string", "pattern": "^[a-z0-9-]{1,32}$" },
+    "tag2": { "type": "string", "pattern": "^cp:0x[0-9a-fA-F]{64}$" },
+    "endpoint": { "type": "string", "maxLength": 256 },
+    "proofOfPayment": {
+      "type": "object",
+      "required": ["fromAddress", "toAddress", "chainId", "txHash"],
+      "properties": {
+        "fromAddress": { "$ref": "#/$defs/address" },
+        "toAddress": { "$ref": "#/$defs/address" },
+        "chainId": { "type": "string", "pattern": "^[1-9][0-9]*$" },
+        "txHash": { "$ref": "#/$defs/bytes32" }
+      }
+    },
+    "chainpe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requestId", "paymentId", "evidenceLevel"],
+      "properties": {
+        "requestId": { "$ref": "#/$defs/bytes32" },
+        "paymentId": { "$ref": "#/$defs/bytes32" },
+        "evidenceLevel": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "comment": { "type": "string", "maxLength": 1000 }
+      }
+    }
+  },
+  "$defs": {
+    "address": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+    "bytes32": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" },
+    "caip10": { "type": "string", "pattern": "^eip155:[0-9]+:0x[0-9a-fA-F]{40}$" }
+  }
+}
