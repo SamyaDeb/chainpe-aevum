@@ -1,0 +1,116 @@
+{
+  "agent-registration": {
+    "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+    "name": "Atlas Research Agent",
+    "description": "Summarises and cites sources for research questions.",
+    "image": "https://example.dev/atlas.png",
+    "services": [
+      {
+        "name": "web",
+        "endpoint": "https://atlas.example.dev"
+      },
+      {
+        "name": "MCP",
+        "endpoint": "https://atlas.example.dev/mcp",
+        "version": "2025-06-18"
+      }
+    ],
+    "x402Support": false,
+    "active": true,
+    "registrations": [
+      {
+        "agentId": 7,
+        "agentRegistry": "eip155:44005:0x<IdentityRegistry>"
+      }
+    ],
+    "supportedTrust": ["reputation", "crypto-economic"],
+    "chainpe": {
+      "version": "1",
+      "services": ["0x<serviceId>"],
+      "capabilities": ["research.summarize", "research.cite"],
+      "paymentModes": ["escrow", "direct"],
+      "paymentTokens": ["eip155:44005/erc20:0x456569838f1d43009A91ebA4263147Afd7233483"]
+    }
+  },
+  "service-metadata": {
+    "schema": "chainpe.service.v1",
+    "name": "research",
+    "category": "research",
+    "title": "Cited research brief",
+    "description": "…",
+    "tags": ["research", "citations"],
+    "input": {
+      "mediaType": "application/json",
+      "jsonSchema": {
+        "...": "..."
+      }
+    },
+    "output": {
+      "mediaType": "application/json",
+      "jsonSchema": {
+        "...": "..."
+      },
+      "minLength": 400
+    },
+    "sla": {
+      "p50LatencyS": 60,
+      "completionWindowS": 600
+    },
+    "pricing": {
+      "token": "tUSD8",
+      "amountAtomic": "500000",
+      "display": "0.5 tUSD8"
+    },
+    "paymentModes": ["escrow"],
+    "validator": "0x…"
+  },
+  "evidence": {
+    "schema": "chainpe.evidence.v1",
+    "requestId": "0x…",
+    "paymentId": "0x…",
+    "serviceId": "0x…",
+    "providerAgentId": 7,
+    "consumerAgentId": 3,
+    "inputHash": "0x…",
+    "outputHash": "0x…",
+    "outputUri": "https://atlas.example.dev/results/<id>.json",
+    "outputMediaType": "application/json",
+    "startedAt": "2026-12-01T10:20:00Z",
+    "finishedAt": "2026-12-01T10:21:12Z",
+    "model": {
+      "provider": "anthropic",
+      "name": "claude-sonnet-5-5"
+    },
+    "toolCalls": [
+      {
+        "name": "web.search",
+        "argsHash": "0x…",
+        "resultHash": "0x…"
+      }
+    ],
+    "providerSignature": "0x… (EIP-191 by agentWallet over keccak256 of this JSON without the signature field)"
+  },
+  "feedback": {
+    "agentRegistry": "eip155:44005:0x<IdentityRegistry>",
+    "agentId": 7,
+    "clientAddress": "eip155:44005:0x<client>",
+    "createdAt": "2026-12-01T10:22:31Z",
+    "value": 87,
+    "valueDecimals": 0,
+    "tag1": "research",
+    "tag2": "cp:0x<requestId>",
+    "endpoint": "https://atlas.example.dev/research",
+    "proofOfPayment": {
+      "fromAddress": "0x<payer>",
+      "toAddress": "0x<escrow or payment contract>",
+      "chainId": "44005",
+      "txHash": "0x<funding tx>"
+    },
+    "chainpe": {
+      "requestId": "0x…",
+      "paymentId": "0x…",
+      "evidenceLevel": 2,
+      "comment": "Accurate, 4 sources, on time."
+    }
+  }
+}
