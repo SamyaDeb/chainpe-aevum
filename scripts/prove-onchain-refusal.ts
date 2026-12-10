@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createWalletClient, http, type Hex } from 'viem';
+import { createPublicClient, createWalletClient, http, type Hex } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { decryptKey, KeyStore } from '../packages/cli/src/index.ts';
 import { ChainPe } from '../packages/sdk/src/index.ts';
@@ -74,6 +74,12 @@ async function main() {
   const cfg = getNetwork('aevum-testnet', {
     deployment: readDeploymentFile(join(root, 'contracts/deployments/aevum-testnet.json')),
   });
+  // the RPC check comes first: a rehearsal with a misnamed override variable once sent real transactions
+  const chainId = await createPublicClient({ transport: http(cfg.rpcUrl) }).getChainId();
+  console.log(`RPC ${cfg.rpcUrl} (AEVUM_RPC_URL ${process.env.AEVUM_RPC_URL ? 'set' : 'unset'}), chain id ${chainId}`);
+  if (cfg.rpcUrl !== 'https://rpc-test.qday.info' || chainId !== 44005)
+    throw new Error('refusing: expected https://rpc-test.qday.info, chain 44005');
+  console.log(`session key ${sessionKey.address}, PaymentPolicy ${cfg.contracts.paymentPolicy}`);
   const cp = await new ChainPe({ network: cfg, apiUrl: API, apiKey: await ownerApiKey() }).init();
 
   const q = await cp.payments.quote(serviceId, { viaPolicy: { sessionKey } });

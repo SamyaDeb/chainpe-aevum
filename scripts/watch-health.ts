@@ -3,6 +3,7 @@
  *   npx tsx scripts/watch-health.ts [--api https://aevum.189-72-154-215.sslip.io/v1]
  * Checks: API health (db, rpc, indexer lag, trust lastRun age), Concierge status (both mandates active, not expired), gas of the
  * relayer / scorer / validator, the demo vault balance, the market listing count, and the public pages.
+ * WARN (not red, exit 0): the demo vault under 1 tUSD8, or the demo mandate past 80% of its daily or total cap. Top up or wait.
  */
 import { createPublicClient, formatEther, http, type Address } from 'viem';
 
@@ -18,9 +19,15 @@ const GAS: Array<[string, Address, number]> = [
   ['scorer', '0x6d401d36B750d54A3578a86E2E888E1b426c948e', 0.1],
   ['validator', '0x579114Be4F9A4b75f7CCbC54814A430B9A2Ea53F', 0.05],
 ];
-type Row = { check: string; ok: boolean; detail: string };
+type Row = { check: string; ok: boolean; warn?: boolean; detail: string };
 const rows: Row[] = [];
-const add = (check: string, ok: boolean, detail: string) => rows.push({ check, ok, detail });
+const add = (check: string, ok: boolean, detail: string, warn = false) => rows.push({ check, ok, warn, detail });
+/** share of a cap already spent, from the Concierge's "left" and "cap" strings; null when unknown */
+const usedShare = (left: unknown, cap: unknown) => {
+  const [l, c] = [Number(left), Number(cap)];
+  return Number.isFinite(l) && Number.isFinite(c) && c > 0 ? (c - l) / c : null;
+};
+const pct = (x: number | null) => (x === null ? '?' : `${Math.round(x * 100)}%`);
 const get = async (url: string) => {
   const r = await fetch(url, { signal: AbortSignal.timeout(20_000) });
   return { status: r.status, json: (await r.json().catch(() => null)) as Record<string, unknown> | null };
@@ -52,11 +59,31 @@ try {
       : 'missing',
   );
   add('attack mandate', a?.active === true, a ? `expires ${String(a.expiresAt).slice(0, 10)}` : 'missing');
+  const vaultBal = d ? Number(d.vaultBalance) : NaN;
   add(
     'demo vault (paid asks)',
-    !!d && Number(d.vaultBalance) >= 0.05,
-    d ? `${String(d.vaultBalance)} tUSD8 (0 → paid asks refused, attack mode still works)` : 'n/a',
+    !!d && vaultBal >= 0.05,
+    d
+      ? `${String(d.vaultBalance)} tUSD8${vaultBal < 1 ? ' (under 1: top it up)' : ''} (0 → paid asks refused, attack mode still works)`
+      : 'n/a',
+    !!d && vaultBal >= 0.05 && vaultBal < 1,
   );
+  if (d) {
+    const day = usedShare(d.dailyLeft, d.dailyCap);
+    const total = usedShare(d.totalLeft, d.totalCap);
+    add(
+      'demo spend today',
+      true,
+      `${pct(day)} of ${String(d.dailyCap)} (left ${String(d.dailyLeft)})`,
+      day !== null && day > 0.8,
+    );
+    add(
+      'demo spend total',
+      true,
+      `${pct(total)} of ${String(d.totalCap)} (left ${String(d.totalLeft)})`,
+      total !== null && total > 0.8,
+    );
+  }
 } catch (e) {
   add('Concierge', false, String(e));
 }
@@ -84,7 +111,14 @@ for (const p of ['/', '/try', '/market']) {
 }
 
 const w = Math.max(...rows.map((r) => r.check.length));
-for (const r of rows) console.log(`${r.ok ? 'ok  ' : 'RED '} ${r.check.padEnd(w)}  ${r.detail}`);
+for (const r of rows) console.log(`${!r.ok ? 'RED ' : r.warn ? 'WARN' : 'ok  '} ${r.check.padEnd(w)}  ${r.detail}`);
 const red = rows.filter((r) => !r.ok).length;
-console.log(red ? `watch-health: ${red} red` : 'watch-health: all green');
+const warn = rows.filter((r) => r.ok && r.warn).length;
+console.log(
+  red
+    ? `watch-health: ${red} red${warn ? `, ${warn} warning` : ''}`
+    : warn
+      ? `watch-health: no red, ${warn} warning`
+      : 'watch-health: all green',
+);
 process.exit(red ? 1 : 0);

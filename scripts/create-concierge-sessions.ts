@@ -10,17 +10,23 @@
  * fresh on-chain score, collusion/wash flags blocked. SYBIL_CLUSTER is NOT blocked: model v2 flags our own team-run market cluster
  * (disclosed), and blocking it would refuse every demo hire. Attack mandate: 0.01/tx, 0.05/day, 0.1 total, same allowlist.
  * Both have a fixed expiry date.
+ *
+ * The buyer agent (team-agents.json `buyer`) now belongs to the Kernel smart account, so chainpe-owner may no longer create its
+ * sessions (createSession would revert NotAgentOperator): the script checks that first and refuses. Use the smart account instead:
+ *   npx tsx scripts/smart-account.ts judging --demo 0x… [--bundler] [--send-live]   # judging mandate: 0.05/tx, 2/day, 10 total,
+ *                                                                                    #   expiry 2026-12-31, same allowlist and gate
  */
 import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { privateKeyToAccount } from 'viem/accounts';
-import type { Address, Hex } from 'viem';
+import { parseAbi, type Address, type Hex } from 'viem';
 import { ChainPe } from '../packages/sdk/src/index.ts';
 import {
   getNetwork,
   readDeploymentFile,
+  requireContract,
   riskMask,
   toAtomic,
   validateSessionConfig,
@@ -65,6 +71,16 @@ async function main() {
   ).trim() as Hex;
   const owner = privateKeyToAccount(pk);
   const cp = await new ChainPe({ network: cfg, account: owner, agentId: BUYER, submit: 'self' }).init();
+  const authorized = await cp.publicClient.readContract({
+    address: requireContract(cfg, 'identityRegistry'),
+    abi: parseAbi(['function isAuthorizedOrOwner(address spender, uint256 agentId) view returns (bool)']),
+    functionName: 'isAuthorizedOrOwner',
+    args: [owner.address, BUYER],
+  });
+  if (!authorized)
+    throw new Error(
+      `${owner.address} is not an operator of buyer agent ${BUYER} (its owner is the Kernel smart account): use scripts/smart-account.ts`,
+    );
   const now = (await cp.publicClient.getBlock()).timestamp;
   const plans = [
     { label: 'mcp', key: mcp, maxPerTx: '0.05', daily: '0.15', total: '0.15' },

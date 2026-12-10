@@ -67,7 +67,14 @@ const signer = {
     return cast('sign', '--data', json, ...wallet) as `0x${string}`;
   },
 };
-const pay = wrapFetchWithPaymentFromConfig(fetch, {
+// remember the signed request, so a pending settlement can be asked again with the SAME signature (never a new payment)
+let signed: Request | undefined;
+const recording: typeof fetch = (input, req) => {
+  const r = new Request(input, req);
+  if (r.headers.has('PAYMENT-SIGNATURE') || r.headers.has('X-PAYMENT')) signed = r.clone();
+  return fetch(r);
+};
+const pay = wrapFetchWithPaymentFromConfig(recording, {
   schemes: [{ network: cfg.caip2, client: new ExactEvmScheme(signer) }],
   spendControls: { allowedAssets: true },
   paymentRequirementsSelector: (_v, accepts) => {
@@ -76,9 +83,23 @@ const pay = wrapFetchWithPaymentFromConfig(fetch, {
     return a;
   },
 });
-const res = await pay(url, init);
-const paid = res.headers.get('PAYMENT-RESPONSE');
-const settled = paid ? decodePaymentResponseHeader(paid) : null;
+let res = await pay(url, init);
+let paid = res.headers.get('PAYMENT-RESPONSE');
+let settled = paid ? decodePaymentResponseHeader(paid) : null;
+// "settlement_pending" (sent, not confirmed yet), or a settle timeout or an unreadable chain where the server says to send the same
+// payment again: ask again with the same PAYMENT-SIGNATURE. This signs nothing new, so it can never pay twice.
+const SAME_AGAIN = /send the same (payment|PAYMENT-SIGNATURE) again/i;
+const askAgain = async (r: Response, s: typeof settled) =>
+  s?.errorReason === 'settlement_pending' ||
+  SAME_AGAIN.test(s?.errorMessage ?? '') ||
+  SAME_AGAIN.test(await r.clone().text());
+for (let i = 0; i < 12 && !res.ok && signed && (await askAgain(res, settled)); i++) {
+  console.log('confirming on chain… asking again with the same signed payment');
+  await new Promise((r) => setTimeout(r, 5000));
+  res = await fetch(signed.clone());
+  paid = res.headers.get('PAYMENT-RESPONSE');
+  settled = paid ? decodePaymentResponseHeader(paid) : null;
+}
 console.log(`HTTP ${res.status}`, settled ?? '(no PAYMENT-RESPONSE)');
 if (settled?.transaction) console.log(explorerLink(cfg, 'tx', settled.transaction));
 console.log((await res.text()).slice(0, 2000));
