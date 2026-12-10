@@ -69,8 +69,8 @@ export interface NetworkConfig {
     faucets?: Address[];
     /** ERC-8004 identity registry already on the chain, not deployed by ChainPe: a deploy input, the one in use is in the deployment file */
     identityRegistry?: Address;
-    /** ERC-4337 EntryPoint v0.7 and Kernel v3.1 smart accounts */
-    erc4337?: { entryPoint: Address; kernelFactory: Address; kernelEcdsaValidator: Address };
+    /** ERC-4337 EntryPoint v0.7 and Kernel v3.1 smart accounts; bundlerUrl: a public bundler for that EntryPoint, if the chain has one */
+    erc4337?: { entryPoint: Address; kernelFactory: Address; kernelEcdsaValidator: Address; bundlerUrl?: string };
   };
 }
 

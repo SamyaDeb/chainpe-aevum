@@ -47,6 +47,9 @@ export const aevumTestnet: NetworkDefinition = {
       entryPoint: '0x0000000071727De22E5E9d8BAf0edAc6f37da032',
       kernelFactory: '0xaac5D4240AF87249B3f71BC8E4A2cae074A3E419',
       kernelEcdsaValidator: '0x845ADb2C711129d4f3966735eD98a9F09fC4cE57',
+      // QDay's public ERC-4337 bundler (Rundler). Checked 2026-12-09 by JSON-RPC: eth_chainId 0xabe5 (44005),
+      // eth_supportedEntryPoints [EntryPoint v0.7 above], rundler_maxPriorityFeePerGas 1 gwei. No paymaster is published.
+      bundlerUrl: 'https://bundler.qday.info',
     },
   },
 };

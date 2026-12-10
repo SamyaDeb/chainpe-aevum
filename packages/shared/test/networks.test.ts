@@ -68,6 +68,15 @@ describe('getNetwork', () => {
     vi.unstubAllGlobals();
   });
 
+  it("aevum-testnet ERC-4337: EntryPoint v0.7 and QDay's bundler; local has none", () => {
+    const n = getNetwork('aevum-testnet', { env: {}, deployment: null });
+    expect(n.infra.erc4337).toMatchObject({
+      entryPoint: '0x0000000071727De22E5E9d8BAf0edAc6f37da032',
+      bundlerUrl: 'https://bundler.qday.info',
+    });
+    expect(getNetwork('local', { env: { CHAINPE_TOKEN_ADDRESS: A1 }, deployment: null }).infra.erc4337).toBeUndefined();
+  });
+
   it('defaults to CHAINPE_NETWORK, then aevum-testnet', () => {
     expect(getNetwork(undefined, { env: {}, deployment: null }).id).toBe('aevum-testnet');
     const l = getNetwork(undefined, { env: { CHAINPE_NETWORK: 'local', CHAINPE_TOKEN_ADDRESS: A1 }, deployment: null });
