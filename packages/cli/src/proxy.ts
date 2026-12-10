@@ -20,9 +20,10 @@ import {
   submitEvidence,
   type GateDecision,
 } from '@chainpe-aevum/sdk/provider';
-import { ChainPeError, type Hex32 } from '@chainpe-aevum/shared';
+import { ChainPeError, fromAtomic, type Hex32 } from '@chainpe-aevum/shared';
 import type { Context } from './context.ts';
 import { CliError } from './output.ts';
+import type { ProxyEvent } from './style.ts';
 
 export { ServedStore };
 
@@ -34,6 +35,8 @@ export interface ProxyOptions {
   host?: string;
   /** default: built from ctx (provider key + API) */
   cp?: ChainPe;
+  /** one call per request, for the live log of `chainpe start` (never bodies or signatures) */
+  onEvent?: (e: ProxyEvent) => void;
 }
 
 /**
@@ -135,6 +138,13 @@ export async function startProxy(
       const d = await gate.check(req.headers);
       if (!d.ok) {
         stats[d.unpaid ? 'quoted' : 'refused']++;
+        o.onEvent?.({
+          kind: d.unpaid ? 'quoted' : 'refused',
+          method: req.method,
+          path: req.path,
+          status: d.status,
+          ...(d.unpaid ? {} : { code: errorCode(d.body) }),
+        });
         return res.status(d.status).set(d.headers).json(d.body);
       }
       pass = d;
@@ -171,6 +181,14 @@ export async function startProxy(
         served = true;
         await d.finish(true); // recorded before the answer leaves
         stats.served++;
+        o.onEvent?.({
+          kind: 'served',
+          method: req.method,
+          path: req.path,
+          status: upstream.status,
+          amount: `${fromAtomic(payment.via === 'x402' ? payment.amount : payment.service.price)} tUSD8`,
+          ...(payment.via === 'x402' ? { payer: shortHex(payment.payer), tx: shortHex(payment.transaction) } : {}),
+        });
       }
       res.status(upstream.status);
       const ct = upstream.headers.get('content-type');
@@ -194,3 +212,9 @@ export async function startProxy(
     close: () => new Promise<void>((r) => server.close(() => r())),
   };
 }
+
+const shortHex = (h: string) => `${h.slice(0, 6)}…${h.slice(-4)}`;
+const errorCode = (body: unknown): string | undefined => {
+  const e = (body as { error?: { code?: unknown } } | undefined)?.error;
+  return typeof e?.code === 'string' ? e.code : undefined;
+};

@@ -27,6 +27,7 @@ import { registerM5, sessionAccount } from './m5.ts';
 import { mintApiKey } from './login.ts';
 import { terminalAsk } from './prompt.ts';
 import { startProxy } from './proxy.ts';
+import { colorOn, header, paint, paintError, proxyLine, wordmark } from './style.ts';
 import { parseModes, serviceMetadata, wrapApi, wrapDeps, type WrapDeps, type WrapFlags } from './wrap.ts';
 
 /** Set by the npm build (scripts/pack-npm.ts); the workspace package has no release version. */
@@ -73,10 +74,23 @@ export async function run(argv: string[], o: RunOptions = {}): Promise<number> {
       const opts = program.opts<GlobalOpts>();
       // --json: a program is reading, never ask
       const ctx = new Context(env, opts.json ? { out: io.out, err: io.err } : io, opts);
+      // people at a terminal get the wordmark and colour; programs, pipes and tests get the plain text
+      const color = colorOn(env, !o.io && process.stdout.isTTY, opts.json);
+      if (color) {
+        const name = (args[args.length - 1] as Command | undefined)?.name?.() ?? '';
+        const network = (() => {
+          try {
+            return ctx.cfg().displayName;
+          } catch {
+            return 'ChainPe';
+          }
+        })();
+        io.out(['init', 'start', 'wrap'].includes(name) ? wordmark(network) : header(network));
+      }
       try {
         const r = await fn(ctx, ...(args as never[]));
         if (opts.json) io.out(jsonText({ ok: true, data: r.data }));
-        else io.out(r.text);
+        else io.out(color ? paint(r.text) + '\n' : r.text);
       } catch (e) {
         exit = exitCodeOf(e);
         const ctxInfo = (() => {
@@ -94,7 +108,7 @@ export async function run(argv: string[], o: RunOptions = {}): Promise<number> {
               error: { code: codeOf(e), message: e instanceof Error ? e.message.split('\n')[0] : String(e) },
             }),
           );
-        else io.err(sentence(e, ctxInfo));
+        else io.err(color ? paintError(sentence(e, ctxInfo)) : sentence(e, ctxInfo));
         if (opts.verbose && exit === 3 && e instanceof Error) io.err(e.stack ?? '');
       }
     };
@@ -788,16 +802,29 @@ export async function run(argv: string[], o: RunOptions = {}): Promise<number> {
     .option('--host <host>', 'bind address', '127.0.0.1')
     .action(
       wrap(async (ctx, f: { target: string; service: string; port: string; host: string }) => {
+        const live = colorOn(env, !o.io && process.stdout.isTTY, ctx.opts.json);
         const p = await startProxy({
           ctx,
           target: f.target,
           serviceId: f.service as Hex32,
           port: parseInt(f.port, 10),
           host: f.host,
+          ...(live ? { onEvent: (e) => io.out(proxyLine(e)) } : {}),
         });
+        const text = `proxy listening on ${p.url} → ${f.target}`;
         if (o.onProxy) o.onProxy(p);
-        else await new Promise(() => {}); // run until killed
-        return { data: { url: p.url, serviceId: f.service }, text: `proxy listening on ${p.url} → ${f.target}` };
+        else {
+          // print before waiting: the proxy runs until it is stopped, so a returned text would never show
+          io.out(
+            ctx.opts.json
+              ? jsonText({ ok: true, data: { url: p.url, serviceId: f.service } })
+              : live
+                ? paint(`● live  ${text}`) + '\n'
+                : text,
+          );
+          await new Promise(() => {}); // run until killed
+        }
+        return { data: { url: p.url, serviceId: f.service }, text };
       }),
     );
 
