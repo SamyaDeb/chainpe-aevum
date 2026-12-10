@@ -34,8 +34,11 @@ export const X402_MIN_SECONDS_LEFT = 30n;
 export const X402_MAX_WINDOW_S = 3600n;
 /** a settled payment can be presented again (after a failed answer) until this long after its `validBefore` */
 export const X402_REDEEM_S = 86_400n;
-/** blocks searched for a transfer somebody else submitted (one eth_getLogs) */
-export const X402_LOOKBACK_BLOCKS = 2000n;
+/**
+ * blocks searched for a transfer somebody else submitted (one eth_getLogs). The QDay Aevum RPC refuses a range over 1000 blocks
+ * ("block range too large, max range: 1000"), and fromBlock..latest counts both ends: stay below it.
+ */
+export const X402_LOOKBACK_BLOCKS = 900n;
 /** a spent nonce without a matching log is final only after it was already spent this many blocks ago (slow log index, reorg) */
 export const X402_USED_GRACE_BLOCKS = 10n;
 
