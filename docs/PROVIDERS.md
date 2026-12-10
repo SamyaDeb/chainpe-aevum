@@ -32,7 +32,7 @@ only after the payment is confirmed. Your code does not change.
    chainpe wrap http://localhost:3000/summarize --public-url https://<your tunnel> --price 0.01 --category summarization
    ```
 
-5. Find your service in the market: <https://aevum.189-72-154-215.sslip.io/market>.
+5. Find your service in the market: <https://chainpe.tech/market>.
 
 ## Good to know
 

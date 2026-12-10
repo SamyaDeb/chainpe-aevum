@@ -59,3 +59,6 @@ npm-debug.log*
 
 # served-once stores of @chainpe-aevum/sdk/provider
 .chainpe/
+
+# local browser-tool leftovers
+.playwright-mcp/

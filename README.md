@@ -85,7 +85,7 @@ alias chainpe="node $PWD/packages/cli/bin/chainpe.mjs"
 
 ```console
 $ chainpe init
-Created key "default" (encrypted keystore): 0x2b47c098183072bfd56646317b36130d967fce16
+Created key "default" (encrypted keystore): 0x70c91e1d95b1974c05aa8082d67a829e4ec33457
 Network QDay Aevum Testnet (chain 44005): checks passed
 Balances: 0 tQDAY, 0 tUSD8
 Faucet: https://faucet.qday.info/en
@@ -95,14 +95,14 @@ Faucet: https://faucet.qday.info/en
 
 ```console
 $ chainpe faucet
-Open https://faucet.qday.info/en and claim for 0x2b47c098183072bfd56646317b36130d967fce16: 5 tQDAY and 1 tUSD8 per day
+Open https://faucet.qday.info/en and claim for 0x70c91e1d95b1974c05aa8082d67a829e4ec33457: 5 tQDAY and 1 tUSD8 per day
 ```
 
 **3. Sign in.** The key signs you in: no password, no email.
 
 ```console
 $ chainpe login
-✓ signed in to https://chainpe.tech/v1 as 0x2B47C098183072BfD56646317b36130d967FcE16. The API key is in
+✓ signed in to https://chainpe.tech/v1 as 0x70C91E1d95b1974c05aa8082D67a829E4EC33457. The API key is in
   ~/.chainpe-aevum/credentials.json (only you can read it).
 ```
 
@@ -112,7 +112,7 @@ $ chainpe login
 $ chainpe agent register --name "FX Rates" --capability data \
     --description "Live currency rates (ECB data via Frankfurter)" \
     --endpoint https://chainpe.tech/sellers/fx
-✓ registered agent #1870 · tx 0x573f8a…f1bd88 · https://explorer-test.qday.info/tx/0x573f8a2834a30ce5e12fc94d99dbf55e0b3514bbfcbc18c2da01ecd3c8f1bd88
+✓ registered agent #1872 · tx 0x132ce1…0b0514 · https://explorer-test.qday.info/tx/0x132ce1a231af6099d2036d09451b4ebd307f3e166713be0ab586c70e311b0514
 ```
 
 **5. List it for sale** at 0.01 tUSD8 per call.
@@ -120,14 +120,15 @@ $ chainpe agent register --name "FX Rates" --capability data \
 ```console
 $ chainpe service publish --name fx-rates --price 0.01 --category data --mode both \
     --endpoint https://chainpe.tech/sellers/fx/rates
-✓ published "fx-rates" (0.01 tUSD8, escrow+direct) · service 0xa056930b478dd00fe2bc894091ae53a8186e49c544ba40859b30cad63595e0e0 · tx 0xcbd286…334435
+✓ published "fx-rates" (0.01 tUSD8, escrow+direct) · service 0xf5e74770265351f4647503dbfe00c37265c940f65853d2f6a27c8f9070cded32 · tx 0x6ff85b…3c9a17
 ```
 
 **6. Turn on payments.** A proxy sits in front of your API and checks payment before it forwards a request.
 
 ```console
 $ chainpe start --target http://localhost:3101/rates --port 4420 \
-    --service 0xa056930b478dd00fe2bc894091ae53a8186e49c544ba40859b30cad63595e0e0
+    --service 0xf5e74770265351f4647503dbfe00c37265c940f65853d2f6a27c8f9070cded32
+● live  proxy listening on http://127.0.0.1:4420 → http://localhost:3101/rates
 ```
 
 That's it. A buyer who doesn't pay is turned away, and one who pays gets the data:
@@ -137,7 +138,7 @@ $ curl -si -X POST https://chainpe.tech/sellers/fx/rates -d '{"input":"EUR"}' | 
 HTTP/1.1 402 Payment Required
 ```
 
-The paid call from the video is [on the explorer](https://explorer-test.qday.info/tx/0xe4cb7830e2cec94034a1ebd524a00fa69b8e0aabe5530db60e153773b11f4da2):
+The paid call from the video is [on the explorer](https://explorer-test.qday.info/tx/0xe21e6f5b53e496803c9d3b9de30277c61dda3eda7c070a0a33843f75e71345bc):
 0.01 tUSD8 from the buyer to the seller, sent by a standard x402 client. Your API code doesn't change.
 
 **Shortcut:** `chainpe wrap <url> --price 0.01 --category data --public-url <url>` does steps 4 to 6 in one command. Add `--dry-run` to
@@ -250,7 +251,7 @@ Every link opens the Aevum explorer. Team wallets are on both sides of these pay
 | **Trust scores went on-chain.** Our own detector flags our team-run market as linked accounts | [committed](https://explorer-test.qday.info/tx/0xf71b4b918cc0454911dc9c11babfe24b04d7451ed84339f3544ad415cbef4e88) · [score explained](https://chainpe.tech/agents/1851/trust) |
 | **A smart account runs the demo buyer.** One operation registered the buyer and created both demo mandates. Later operations are sent by QDay's bundler, not by us | [set up](https://explorer-test.qday.info/tx/0x26612d01e551ddc39f13ea93e4640daa0b65bcb235bde7d7f824ba1980a4b664) · [sent by the bundler](https://explorer-test.qday.info/tx/0x0481facb98c0186a4efe8c938f0f1d6a17238d43f10c374570f9f05492493e17) |
 | **An outside API went on sale and an AI bought it.** We wrapped a free public weather API (Open-Meteo, not ours, no partner) with `chainpe wrap` in one command: agent #1869 and its listing. Claude's MCP tools then hired it once for 0.01 tUSD8 under a mandate that allows only that seller, because a new agent has no trust score yet. Our detector flags it as linked to the team, which is true | [registered](https://explorer-test.qday.info/tx/0xf6c5e88bb4aa8b86e75ca26b81cbdb33d373ffacac56bae9065de65b0e52f4c1) · [listed](https://explorer-test.qday.info/tx/0x8f1cefc91d0c367b2a53a516a28ab6f7934e77de1b6e0bc3988d8d5c8bdae5d6) → [paid](https://explorer-test.qday.info/tx/0x15319111456a49cf127700413f86a62307686e96f920563b7765358496736572) → [released](https://explorer-test.qday.info/tx/0x7b538b8e95dda62cca8a94886a85675397cf035adb4ce3fa6fc251c62c32ff15) |
-| **A seller went live from the terminal, and an x402 client paid it.** A plain currency-rates API (Frankfurter, ECB data) was registered as agent #1870, listed as `fx-rates` for 0.01 tUSD8, and put behind `chainpe start`. A standard x402 client paid once and got the data back. This is the flow in the demo video | [registered](https://explorer-test.qday.info/tx/0x573f8a2834a30ce5e12fc94d99dbf55e0b3514bbfcbc18c2da01ecd3c8f1bd88) · [listed](https://explorer-test.qday.info/tx/0xcbd28616f3c2346a180f388fe7c5375896c3d4140eaafa91f7a2dad3f4334435) → [paid](https://explorer-test.qday.info/tx/0xe4cb7830e2cec94034a1ebd524a00fa69b8e0aabe5530db60e153773b11f4da2) |
+| **A seller went live from the terminal, and an x402 client paid it.** A plain currency-rates API (Frankfurter, ECB data) was registered as agent #1872, listed as `fx-rates` for 0.01 tUSD8, and put behind `chainpe start`. A standard x402 client paid once and got the data back. This is the flow in the demo video | [registered](https://explorer-test.qday.info/tx/0x132ce1a231af6099d2036d09451b4ebd307f3e166713be0ab586c70e311b0514) · [listed](https://explorer-test.qday.info/tx/0x6ff85b05c4d99a2e3d9572a7e0035c11d0591214a7a0692179aa65f69d3c9a17) → [paid](https://explorer-test.qday.info/tx/0xe21e6f5b53e496803c9d3b9de30277c61dda3eda7c070a0a33843f75e71345bc) |
 | **A standard x402 client paid.** It was unmodified, and it was served | [paid](https://explorer-test.qday.info/tx/0xaa6cb7df98b9f37c289dc3c4130da2e41ea7c8ba24907088bc7b3ee7f3d6c735) |
 
 An earlier deployment (v2, now [retired](#testnet-addresses)) holds the first versions of the cap refusal and revoke proofs. Every row
