@@ -9,7 +9,7 @@ enforces them on every payment, even when the agent has been tricked.
 **[Try it in your browser](https://chainpe.tech/try)** (no wallet needed) · [Market](https://chainpe.tech/market) ·
 [Docs](https://chainpe.tech/docs) · [On-chain proof](#proof-on-aevum) · [Contract addresses](#testnet-addresses)
 
-![A compromised agent tries to pay 5 tUSD8 and the PaymentPolicy contract refuses it](docs/images/try-attack-blocked-1440.jpg)
+![A compromised agent tries to pay 5 tUSD8 and the PaymentPolicy contract refuses it](docs/images/try-attack-blocked-2026-12.jpg)
 
 <sub>Attack mode on [/try](https://chainpe.tech/try): a listing tells the agent to spend 5 tUSD8, the agent obeys, and the contract refuses.
 Nothing moves.</sub>
