@@ -2,7 +2,7 @@
  * Loads /network, resolves it with packages/shared, and only then creates the wagmi config (one custom chain from `toViemChain`).
  * Mock mode swaps the RPC transport and the wallet for the in-memory ones in src/api/mock/wallet.ts.
  */
-import { RainbowKitProvider, darkTheme, type Wallet } from '@rainbow-me/rainbowkit';
+import { RainbowKitProvider, lightTheme, type Wallet } from '@rainbow-me/rainbowkit';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, type ReactNode } from 'react';
 import { createConfig, custom, http, WagmiProvider, type Config } from 'wagmi';
@@ -43,10 +43,11 @@ export function makeWagmiConfig(net: DashboardNetwork, mock: Mock | null): Confi
   });
 }
 
-const theme = darkTheme({
-  accentColor: '#7C9CFF',
-  accentColorForeground: '#0B0D10',
-  borderRadius: 'small',
+// the house style: ink-black actions on warm paper (src/styles/tokens.css)
+const theme = lightTheme({
+  accentColor: '#080503',
+  accentColorForeground: '#FAFAF9',
+  borderRadius: 'large',
   fontStack: 'system',
 });
 

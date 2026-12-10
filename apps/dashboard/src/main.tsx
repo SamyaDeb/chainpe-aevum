@@ -3,7 +3,9 @@ import './styles/index.css';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { applyTheme, storedTheme } from './lib/theme.ts';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ApiError } from './api/client.ts';
 import { App } from './App.tsx';
 import { Boot } from './app/Boot.tsx';
@@ -22,21 +24,41 @@ const queryClient = new QueryClient({
   },
 });
 
+const Landing = lazy(() => import('./screens/Landing.tsx'));
+
+applyTheme(storedTheme());
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <Boot>
-          <SessionProvider>
-            <LiveProvider>
-              <TooltipProvider>
-                <ToastProvider>
-                  <App />
-                </ToastProvider>
-              </TooltipProvider>
-            </LiveProvider>
-          </SessionProvider>
-        </Boot>
+        <Routes>
+          {/* the landing page needs no API, wallet or session: it shows at once */}
+          <Route
+            path="/"
+            element={
+              <Suspense fallback={null}>
+                <Landing />
+              </Suspense>
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <Boot>
+                <SessionProvider>
+                  <LiveProvider>
+                    <TooltipProvider>
+                      <ToastProvider>
+                        <App />
+                      </ToastProvider>
+                    </TooltipProvider>
+                  </LiveProvider>
+                </SessionProvider>
+              </Boot>
+            }
+          />
+        </Routes>
       </BrowserRouter>
     </QueryClientProvider>
   </StrictMode>,

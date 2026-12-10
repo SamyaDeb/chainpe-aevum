@@ -55,7 +55,7 @@ export function AgentHeader({ a, actions }: { a: Agent; actions?: ReactNode }) {
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-xl font-semibold">{a.name ?? `Agent #${a.agentId}`}</h1>
+          <h1 className="truncate text-3xl font-normal leading-tight">{a.name ?? `Agent #${a.agentId}`}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted">
             <span className="mono">#{a.agentId}</span>
             {a.active === false && <Badge tone="danger">inactive</Badge>}

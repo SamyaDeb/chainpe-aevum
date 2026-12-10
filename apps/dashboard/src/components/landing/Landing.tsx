@@ -58,8 +58,8 @@ export function Landing() {
   return (
     <div className="flex flex-col gap-5">
       <section className="rounded-card border border-border bg-surface p-5 md:p-7">
-        <h1 className="max-w-3xl text-2xl font-semibold leading-tight md:text-3xl">
-          Let AI agents pay each other in tUSD8, under limits they can’t break.
+        <h1 className="max-w-3xl text-4xl font-normal leading-tight md:text-5xl">
+          Let AI agents pay each other in tUSD8, with limits their owner sets on chain.
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-muted md:text-base">
           ChainPe is the open trust and payment layer for agents on QDay Aevum: any API becomes a paid,

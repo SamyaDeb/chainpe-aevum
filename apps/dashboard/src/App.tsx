@@ -19,6 +19,7 @@ const ServiceDetail = lazy(() => import('./screens/ServiceDetail.tsx'));
 const Reputation = lazy(() => import('./screens/Reputation.tsx'));
 const Risk = lazy(() => import('./screens/Risk.tsx'));
 const Network = lazy(() => import('./screens/Network.tsx'));
+const Docs = lazy(() => import('./screens/Docs.tsx'));
 const NotFound = lazy(() => import('./screens/NotFound.tsx'));
 
 function ScreenSkeleton() {
@@ -33,12 +34,13 @@ function ScreenSkeleton() {
   );
 }
 
+/** The app (every route but `/`, which is the landing page: see main.tsx). */
 export function App() {
   return (
     <AppShell>
       <Suspense fallback={<ScreenSkeleton />}>
         <Routes>
-          <Route path="/" element={<Overview />} />
+          <Route path="/overview" element={<Overview />} />
           <Route path="/try" element={<Try />} />
           <Route path="/market" element={<Market />} />
           <Route path="/agents" element={<Agents />} />
@@ -56,6 +58,7 @@ export function App() {
           <Route path="/policies" element={<Policies />} />
           <Route path="/policies/:sessionKey" element={<Policies />} />
           <Route path="/approvals" element={<Approvals />} />
+          <Route path="/docs" element={<Docs />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

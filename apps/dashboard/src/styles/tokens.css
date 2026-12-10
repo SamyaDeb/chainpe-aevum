@@ -1,39 +1,40 @@
 /*
  * Design tokens. Values are "R G B" triplets so Tailwind can add alpha (rgb(var(--x) / 0.5)).
- * The hex in each comment is the spec value. WCAG 2.2 AA contrast of these pairs is checked by test/contrast.test.ts.
- * Additions to the spec table (both needed for AA): --border-strong (input/control outlines, ≥ 3:1 on --bg, --surface and --surface-2,
- * WCAG 1.4.11) and --on-accent (text on accent and band-coloured buttons).
+ * Palette: the ChainPe house style (warm neutrals, ink-black actions, colour only for status), the same one as the ChainPe landing
+ * page; the OKLCH values of that style are converted to sRGB here. Light is the default (index.html); dark is the toggle.
+ * WCAG 2.2 AA contrast of these pairs is checked by test/contrast.test.ts.
+ * --border-strong: input/control outlines, ≥ 3:1 on --bg, --surface and --surface-2 (WCAG 1.4.11); --on-accent: text on accent and
+ * band-coloured buttons.
  */
 :root,
 [data-theme='dark'] {
-  --bg: 11 13 16; /* #0B0D10 */
-  --surface: 18 21 26; /* #12151A */
-  --surface-2: 24 28 34; /* #181C22 */
-  --border: 35 40 49; /* #232831, 1 px hairlines (decorative) */
-  --border-strong: 100 110 126; /* #646E7E, form controls */
-  --text: 230 232 235; /* #E6E8EB */
-  --muted: 138 147 160; /* #8A93A0 */
-  --accent: 124 156 255; /* #7C9CFF, actions and links */
-  --on-accent: 11 13 16; /* #0B0D10 */
-  --band-normal: 61 214 140; /* #3DD68C */
-  --band-moderate: 229 197 71; /* #E5C547 */
-  --band-low: 245 158 75; /* #F59E4B */
-  --band-restricted: 240 97 109; /* #F0616D */
+  --bg: 14 10 8; /* #0E0A08 */
+  --surface: 20 16 13; /* #14100D */
+  --surface-2: 25 21 18; /* #191512 */
+  --border: 47 42 38; /* #2F2A26, 1 px hairlines (decorative) */
+  --border-strong: 118 109 102; /* #766D66, form controls */
+  --text: 246 245 243; /* #F6F5F3 */
+  --muted: 170 163 157; /* #AAA39D */
+  --accent: 246 245 243; /* #F6F5F3, actions are ink on paper */
+  --on-accent: 14 10 8; /* #0E0A08 */
+  --band-normal: 86 213 123; /* #56D57B */
+  --band-moderate: 233 180 82; /* #E9B452 */
+  --band-low: 245 150 90; /* #F5965A */
+  --band-restricted: 255 126 118; /* #FF7E76 */
 }
 
-/* Optional light theme (spec §1): only the variables change. Not exposed in the UI yet. */
 [data-theme='light'] {
-  --bg: 248 249 251;
-  --surface: 255 255 255;
-  --surface-2: 241 243 246;
-  --border: 223 227 233;
-  --border-strong: 118 128 142;
-  --text: 17 20 24;
-  --muted: 82 90 102;
-  --accent: 47 84 216;
-  --on-accent: 255 255 255;
-  --band-normal: 14 122 70;
-  --band-moderate: 133 101 0;
-  --band-low: 166 82 0;
-  --band-restricted: 190 30 45;
+  --bg: 250 250 249; /* #FAFAF9 */
+  --surface: 255 255 254; /* #FFFFFE */
+  --surface-2: 243 242 238; /* #F3F2EE */
+  --border: 218 215 208; /* #DAD7D0 */
+  --border-strong: 128 118 110; /* #80766E */
+  --text: 8 5 3; /* #080503 */
+  --muted: 94 83 74; /* #5E534A */
+  --accent: 8 5 3; /* #080503 */
+  --on-accent: 250 250 249; /* #FAFAF9 */
+  --band-normal: 0 120 52; /* #007834 */
+  --band-moderate: 138 86 0; /* #8A5600 */
+  --band-low: 160 70 0; /* #A04600 */
+  --band-restricted: 183 25 28; /* #B7191C */
 }

@@ -266,7 +266,7 @@ export default function Try() {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <h1 className="text-2xl font-semibold leading-tight">
+        <h1 className="text-4xl font-normal leading-tight">
           Ask a question. {ai ? 'An AI' : 'An agent'} hires paid services for you.
         </h1>
         <p className="mt-1 max-w-2xl text-sm text-muted">

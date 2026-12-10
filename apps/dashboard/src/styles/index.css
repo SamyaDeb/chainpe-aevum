@@ -1,6 +1,5 @@
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource/instrument-serif/400.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import './tokens.css';
@@ -17,6 +16,11 @@
   body {
     @apply bg-bg font-sans text-base text-text antialiased;
     overflow-x: hidden;
+  }
+  h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
   }
   /* Visible focus ring everywhere (spec §4 Accessibility) */
   :focus-visible {
@@ -42,7 +46,7 @@
     @apply font-mono tabular-nums;
   }
   .btn {
-    @apply inline-flex h-9 items-center justify-center gap-2 rounded-input border border-border-strong bg-surface-2 px-3 text-sm font-medium text-text transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-full border border-border-strong bg-surface px-4 text-sm font-medium text-text transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
     @apply border-accent bg-accent text-on-accent hover:bg-accent/90;
@@ -57,6 +61,34 @@
     @apply h-9 w-full rounded-input border border-border-strong bg-bg px-3 text-sm text-text placeholder:text-muted;
   }
   .label {
-    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-muted;
+    @apply mb-1 block font-mono text-xs font-normal tracking-wide text-muted;
   }
+}
+
+/* house-style motion: the hero word and the facts marquee (both off with prefers-reduced-motion, see above) */
+@keyframes char-in {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.animate-char-in {
+  animation: char-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+html {
+  scroll-behavior: smooth;
 }
