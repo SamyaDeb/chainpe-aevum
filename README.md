@@ -71,40 +71,74 @@ client, but they have no escrow, refunds or mandate caps.
 
 ## Sell your API
 
-This is the flow from the demo video, run against a real currency-rates API. Each step is one command. From a clone of this repository,
-`npx chainpe` runs the CLI (see [Run it locally](#run-it-locally) for setup).
+This is the seller flow from the demo video, run against a real currency-rates API. Each step is one command, and the output below is
+what the terminal printed.
+
+**Install the CLI** (it isn't on npm yet, so it runs from this repository):
 
 ```sh
-# 1. Create a seller key, encrypted on your machine
-npx chainpe init
-
-# 2. Get tQDAY for gas (shows where to claim it on the QDay faucet)
-npx chainpe faucet
-
-# 3. Sign in to ChainPe with the key (no password, no email)
-npx chainpe login
-
-# 4. Give the API an identity on Aevum (ERC-8004)
-npx chainpe agent register \
-  --name "FX Rates" \
-  --description "Live currency rates (ECB data via Frankfurter)" \
-  --capability data \
-  --endpoint https://your-host/fx
-
-# 5. List it for sale at 0.01 tUSD8 per call
-npx chainpe service publish \
-  --name fx-rates --price 0.01 --category data --mode both \
-  --endpoint https://your-host/fx/rates
-
-# 6. Turn on payments: a proxy in front of your API
-npx chainpe start \
-  --target http://localhost:3101/rates \
-  --service <service id from step 5> \
-  --port 4420
+git clone https://github.com/SamyaDeb/chainpe-aevum && cd chainpe-aevum && npm ci
+alias chainpe="node $PWD/packages/cli/bin/chainpe.mjs"
 ```
 
-From then on, a request without payment gets `HTTP 402 Payment Required`. A request that pays is forwarded to your API, and the tUSD8
-goes to your address. Your API code doesn't change.
+**1. Create a seller key.** It is encrypted and stays on your machine.
+
+```console
+$ chainpe init
+Created key "default" (encrypted keystore): 0x2b47c098183072bfd56646317b36130d967fce16
+Network QDay Aevum Testnet (chain 44005): checks passed
+Balances: 0 tQDAY, 0 tUSD8
+Faucet: https://faucet.qday.info/en
+```
+
+**2. Get test gas.** Claim tQDAY from the QDay faucet, then run `chainpe init` again to check the balance.
+
+```console
+$ chainpe faucet
+Open https://faucet.qday.info/en and claim for 0x2b47c098183072bfd56646317b36130d967fce16: 5 tQDAY and 1 tUSD8 per day
+```
+
+**3. Sign in.** The key signs you in: no password, no email.
+
+```console
+$ chainpe login
+✓ signed in to https://chainpe.tech/v1 as 0x2B47C098183072BfD56646317b36130d967FcE16. The API key is in
+  ~/.chainpe-aevum/credentials.json (only you can read it).
+```
+
+**4. Give the API an identity on Aevum** (ERC-8004).
+
+```console
+$ chainpe agent register --name "FX Rates" --capability data \
+    --description "Live currency rates (ECB data via Frankfurter)" \
+    --endpoint https://chainpe.tech/sellers/fx
+✓ registered agent #1870 · tx 0x573f8a…f1bd88 · https://explorer-test.qday.info/tx/0x573f8a2834a30ce5e12fc94d99dbf55e0b3514bbfcbc18c2da01ecd3c8f1bd88
+```
+
+**5. List it for sale** at 0.01 tUSD8 per call.
+
+```console
+$ chainpe service publish --name fx-rates --price 0.01 --category data --mode both \
+    --endpoint https://chainpe.tech/sellers/fx/rates
+✓ published "fx-rates" (0.01 tUSD8, escrow+direct) · service 0xa056930b478dd00fe2bc894091ae53a8186e49c544ba40859b30cad63595e0e0 · tx 0xcbd286…334435
+```
+
+**6. Turn on payments.** A proxy sits in front of your API and checks payment before it forwards a request.
+
+```console
+$ chainpe start --target http://localhost:3101/rates --port 4420 \
+    --service 0xa056930b478dd00fe2bc894091ae53a8186e49c544ba40859b30cad63595e0e0
+```
+
+That's it. A buyer who doesn't pay is turned away, and one who pays gets the data:
+
+```console
+$ curl -si -X POST https://chainpe.tech/sellers/fx/rates -d '{"input":"EUR"}' | head -1
+HTTP/1.1 402 Payment Required
+```
+
+The paid call from the video is [on the explorer](https://explorer-test.qday.info/tx/0xe4cb7830e2cec94034a1ebd524a00fa69b8e0aabe5530db60e153773b11f4da2):
+0.01 tUSD8 from the buyer to the seller, sent by a standard x402 client. Your API code doesn't change.
 
 **Shortcut:** `chainpe wrap <url> --price 0.01 --category data --public-url <url>` does steps 4 to 6 in one command. Add `--dry-run` to
 see the plan without sending anything. The [provider guide](docs/PROVIDERS.md) covers each step, including how to expose a local API.
