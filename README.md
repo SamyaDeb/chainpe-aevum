@@ -6,7 +6,7 @@ ChainPe is a payment layer for AI agents on the QDay Aevum testnet. Sellers put 
 whether the seller can be trusted, and pay per call in tUSD8. The owner of each agent sets the spending limits once, and a smart contract
 enforces them on every payment, even when the agent has been tricked.
 
-**[Try it in your browser](https://chainpe.tech/try)** (no wallet needed) · [Market](https://chainpe.tech/market) ·
+**[Watch the demo (3 min)](https://www.youtube.com/watch?v=OilKL4E3quA)** · **[Try it in your browser](https://chainpe.tech/try)** (no wallet needed) · [Market](https://chainpe.tech/market) ·
 [Docs](https://chainpe.tech/docs) · [On-chain proof](#proof-on-aevum) · [Contract addresses](#testnet-addresses)
 
 ![A compromised agent tries to pay 5 tUSD8 and the PaymentPolicy contract refuses it](docs/images/try-attack-blocked-2026-12.jpg)
@@ -71,7 +71,7 @@ client, but they have no escrow, refunds or mandate caps.
 
 ## Sell your API
 
-This is the seller flow from the demo video, run against a real currency-rates API. Each step is one command, and the output below is
+This is the seller flow from the [demo video](https://www.youtube.com/watch?v=OilKL4E3quA), run against a real currency-rates API. Each step is one command, and the output below is
 what the terminal printed.
 
 **Install the CLI** (it isn't on npm yet, so it runs from this repository):
