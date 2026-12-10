@@ -109,9 +109,9 @@ The same thing with the CLI only: `npx chainpe agent register …` and `npx chai
 ## On Aevum testnet
 
 ChainPe is deployed on Aevum testnet: contract addresses are in the [README address table](../../README.md#testnet-addresses)
-(generated from `contracts/deployments/aevum-testnet.json`) and the live API is `https://aevum.189-72-154-215.sslip.io/v1`.
+(generated from `contracts/deployments/aevum-testnet.json`) and the live API is `https://chainpe.tech/v1`.
 
-Same commands with `CHAINPE_NETWORK=aevum-testnet` (or `--network aevum-testnet` for the CLI), `CHAINPE_API_URL=https://aevum.189-72-154-215.sslip.io/v1`,
+Same commands with `CHAINPE_NETWORK=aevum-testnet` (or `--network aevum-testnet` for the CLI), `CHAINPE_API_URL=https://chainpe.tech/v1`,
 and no `.chainpe-local.env`. Fund the provider key at the faucet (`npx chainpe faucet` prints the link: tQDAY for gas). This
 **spends faucet funds** and is **not run by CI**. The proxy must be reachable by consumers: publish a public `PROVIDER_ENDPOINT`.
 

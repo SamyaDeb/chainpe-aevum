@@ -91,9 +91,9 @@ session for good: if it was revoked, expired or spent, create another key (`npx 
 ## On Aevum testnet
 
 ChainPe is deployed on Aevum testnet: contract addresses are in the [README address table](../../README.md#testnet-addresses)
-(generated from `contracts/deployments/aevum-testnet.json`) and the live API is `https://aevum.189-72-154-215.sslip.io/v1`.
+(generated from `contracts/deployments/aevum-testnet.json`) and the live API is `https://chainpe.tech/v1`.
 
-Same commands with `CHAINPE_NETWORK=aevum-testnet`, `CHAINPE_API_URL=https://aevum.189-72-154-215.sslip.io/v1` and no `.chainpe-local.env`.
+Same commands with `CHAINPE_NETWORK=aevum-testnet`, `CHAINPE_API_URL=https://chainpe.tech/v1` and no `.chainpe-local.env`.
 Fund `consumer-owner` at the faucet (`npx chainpe faucet`: tQDAY for gas and 1 tUSD8 per day), and set `CONSUMER_DEPOSIT_TUSD8=1`.
 This **spends faucet funds** (the deposit, the 0.5 tUSD8 payment, gas and 0.01 tQDAY for the session key) and is **not run by CI**.
 
